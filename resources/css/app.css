@@ -245,6 +245,38 @@ body {
 .ctb-blob-b { animation: ctb-drift-b 24s ease-in-out infinite; }
 
 /* =========================
+   CTB — Photo spotlight on hover
+   Follows the cursor via --px/--py set by JS on [data-spot].
+   ========================= */
+
+.photo-spot {
+    position: relative;
+    overflow: hidden;
+}
+
+.photo-spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: radial-gradient(420px circle at var(--px, 50%) var(--py, 50%),
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 255, 255, 0) 62%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+.photo-spot:hover::after { opacity: 1; }
+
+.photo-spot img {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-spot:hover img { transform: scale(1.04); }
+
+/* =========================
    CTB — Marquee ticker
    ========================= */
 

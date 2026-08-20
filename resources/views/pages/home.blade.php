@@ -58,7 +58,7 @@
             {{-- offset color card behind --}}
             <div class="absolute -top-5 -right-4 w-40 h-40 rotate-6 rounded-2xl bg-secondary-fixed/15" aria-hidden="true"></div>
 
-            <div class="relative rotate-2 rounded-3xl overflow-hidden ring-1 ring-white/15 shadow-float aspect-[4/5] origin-bottom-right transition-transform duration-500 will-change-transform">
+            <div class="relative rotate-2 rounded-3xl overflow-hidden ring-1 ring-white/15 shadow-float aspect-[4/5] origin-bottom-right photo-spot transition-transform duration-500 will-change-transform" data-spot>
                 @foreach ($slides as $i => $slide)
                     <div class="hero-slide absolute inset-0 w-full h-full {{ $i === 0 ? 'hero-active' : '' }}" data-title="{{ $slide->title }}">
                         <div class="w-full h-full bg-cover bg-center kenburns" style="background-image: url('{{ media_url($slide->image) }}')"></div>
@@ -189,7 +189,7 @@
             <div class="absolute -top-6 -left-6 w-28 h-28 -rotate-6 rounded-3xl bg-secondary-container/70" aria-hidden="true"></div>
             <div class="absolute -bottom-6 -right-5 w-36 h-36 rotate-6 rounded-3xl bg-primary-container/70" aria-hidden="true"></div>
 
-            <div class="relative rotate-[-1.5deg] rounded-2xl overflow-hidden shadow-card ring-1 ring-outline-variant/40 aspect-[4/5]">
+            <div class="relative rotate-[-1.5deg] rounded-2xl overflow-hidden shadow-card ring-1 ring-outline-variant/40 aspect-[4/5] photo-spot" data-spot>
                 @if ($camatPhoto = media_url($siteSettings['camat_photo'] ?? null))
                     <img class="w-full h-full object-cover object-top" src="{{ $camatPhoto }}" alt="Foto Camat Tarakan Barat">
                 @else

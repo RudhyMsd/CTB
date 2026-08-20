@@ -30,3 +30,29 @@ Alpine.start();
 
     targets.forEach((el) => observer.observe(el));
 })();
+
+// =========================
+// CTB — Photo spotlight on hover
+// Any element with [data-spot] gets a soft light that follows the cursor.
+// Uses update CSS vars --px/--py (percent) driven by pointermove.
+// =========================
+(function () {
+    var spots = document.querySelectorAll('[data-spot]');
+    if (spots.length === 0) return;
+
+    function onMove(el, e) {
+        var r = el.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width) * 100;
+        var y = ((e.clientY - r.top) / r.height) * 100;
+        el.style.setProperty('--px', x.toFixed(1) + '%');
+        el.style.setProperty('--py', y.toFixed(1) + '%');
+    }
+
+    spots.forEach(function (el) {
+        el.addEventListener('pointermove', onMove.bind(null, el), { passive: true });
+        el.addEventListener('pointerleave', function () {
+            el.style.setProperty('--px', '50%');
+            el.style.setProperty('--py', '50%');
+        });
+    });
+})();
