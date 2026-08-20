@@ -36,8 +36,8 @@
             </p>
 
             <div class="flex flex-wrap gap-3.5">
-                <a href="{{ route('services') }}" class="inline-flex items-center gap-2 rounded-full bg-on-primary px-7 py-3.5 font-label-bold text-label-bold text-primary shadow-float transition-all hover:-translate-y-0.5 hover:shadow-card active:scale-[.98] rotate-[0.5deg] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed">
-                    Jelajahi Layanan
+                <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 rounded-full bg-on-primary px-7 py-3.5 font-label-bold text-label-bold text-primary shadow-float transition-all hover:-translate-y-0.5 hover:shadow-card active:scale-[.98] rotate-[0.5deg] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed">
+                    Layanan Pengaduan
                     <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
                 </a>
                 <a href="{{ route('about') }}" class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-label-bold text-label-bold text-on-primary transition-all hover:bg-white/10 hover:border-white/50 active:scale-[.98] -rotate-[0.5deg] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed">
