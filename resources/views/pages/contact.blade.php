@@ -4,12 +4,15 @@
 
 @section('content')
 
+<x-public.page-hero
+    eyebrow="Layanan"
+    title="Layanan Pengaduan Masyarakat"
+    subtitle="Sampaikan pengaduan, aspirasi, atau masukan Anda kepada Pemerintah Kecamatan Tarakan Barat. Tim kami akan merespons sesegera mungkin."
+    icon="campaign"
+    crumb="Hubungi Kami"
+/>
+
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<!-- Page Header -->
-<div class="mb-stack-lg pt-stack-lg reveal">
-<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-stack-sm">Layanan Pengaduan Masyarakat</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Sampaikan pengaduan, aspirasi, atau masukan Anda kepada Pemerintah Kecamatan Tarakan Barat. Tim kami akan merespons sesegera mungkin.</p>
-</div>
 
 @if ($kode = session('kode'))
 <div class="mb-stack-lg rounded-2xl border border-status-success/30 bg-status-success/5 overflow-hidden">
@@ -52,7 +55,7 @@
 
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-stack-lg items-start">
 <!-- Contact Form -->
-<div class="lg:col-span-7 bg-surface-container-lowest border border-indigo-subtle rounded-2xl p-8">
+<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-8">
 <form method="POST" action="{{ route('contact.store') }}" enctype="multipart/form-data" class="space-y-stack-lg">
 @csrf
 <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">

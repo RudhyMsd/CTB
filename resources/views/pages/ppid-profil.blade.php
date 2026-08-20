@@ -4,18 +4,20 @@
 
 @section('content')
 
+<x-public.page-hero
+    eyebrow="PPID"
+    title="Profil PPID"
+    subtitle="Pejabat Pengelola Informasi dan Dokumentasi (PPID) Kecamatan Tarakan Barat."
+    icon="folder_shared"
+    crumb="Profil PPID"
+/>
+
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<section class="pt-stack-lg reveal">
-<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Profil PPID</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">
-Pejabat Pengelola Informasi dan Dokumentasi (PPID) Kecamatan Tarakan Barat.
-</p>
-</section>
 
 <section class="mb-stack-lg">
 <div class="flex flex-col items-center">
 @if ($struktur = media_url($siteSettings['ppid_struktur_image'] ?? null))
-<div class="rounded-xl overflow-hidden border border-indigo-subtle shadow-sm bg-surface-container-high mb-8">
+<div class="rounded-xl overflow-hidden border border-outline-variant/60 shadow-sm bg-surface-container-high mb-8">
 <img class="w-full mx-auto object-contain" src="{{ $struktur }}" alt="Struktur Organisasi {{ $siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat' }}" style="max-height:520px">
 </div>
 @endif

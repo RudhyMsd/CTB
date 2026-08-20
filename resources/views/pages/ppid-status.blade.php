@@ -13,24 +13,17 @@ $statusInfo = [
 
 @section('content')
 
-<!-- Hero -->
-<section class="relative bg-surface-container-lowest border-b border-indigo-subtle overflow-hidden reveal">
-<div class="absolute inset-0 batik-pattern opacity-50"></div>
-<div class="max-w-container-max mx-auto px-margin-desktop py-16 md:py-24 relative z-10 text-center max-w-3xl">
-<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full text-primary font-label-bold text-label-sm border border-indigo-subtle mb-4">
-<span class="material-symbols-outlined text-[16px]">manage_search</span>
-Pemantauan Permohonan Informasi
-</div>
-<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Cek Status Permohonan</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-Masukkan kode tiket permohonan Anda untuk melihat status terbaru dari pengajuan informasi yang telah dikirim.
-</p>
-</div>
-</section>
+<x-public.page-hero
+    eyebrow="PPID"
+    title="Cek Status Permohonan"
+    subtitle="Masukkan kode tiket permohonan Anda untuk melihat status terbaru dari pengajuan informasi yang telah dikirim."
+    icon="manage_search"
+    crumb="Cek Status"
+/>
 
 <section class="max-w-container-max mx-auto px-margin-desktop py-stack-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter">
 <div class="lg:col-span-2">
-<div class="bg-surface-container-lowest border border-indigo-subtle rounded-xl p-6 md:p-10">
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 md:p-10">
 
 @if ($errors->any())
 <div class="mb-8 rounded-xl bg-error-container text-on-error-container p-4 border border-error/30">
@@ -47,7 +40,7 @@ Masukkan kode tiket permohonan Anda untuk melihat status terbaru dari pengajuan 
 <div>
 <label class="font-label-md text-label-md text-on-surface mb-2 block" for="kode_tiket">Kode Tiket <span class="text-error">*</span></label>
 <div class="flex flex-col sm:flex-row gap-3">
-<input class="w-full px-4 py-3 rounded-lg border border-indigo-subtle bg-surface-container-high focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" type="text" name="kode_tiket" id="kode_tiket" placeholder="contoh: PPID-20260819-XXXXXX" value="{{ $kode ?? '' }}" required>
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant/60 bg-surface-container-high focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" type="text" name="kode_tiket" id="kode_tiket" placeholder="contoh: PPID-20260819-XXXXXX" value="{{ $kode ?? '' }}" required>
 <button class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-bold text-label-bold hover:bg-primary-container transition-colors whitespace-nowrap" type="submit">
 <span class="material-symbols-outlined text-[18px]">search</span> Lacak Status
 </button>
@@ -58,8 +51,8 @@ Masukkan kode tiket permohonan Anda untuk melihat status terbaru dari pengajuan 
 @if ($checked ?? false)
 <div class="mt-10">
 @if ($permohonan)
-<div class="rounded-xl border border-indigo-subtle bg-surface-container-high overflow-hidden">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 border-b border-indigo-subtle">
+<div class="rounded-xl border border-outline-variant/60 bg-surface-container-high overflow-hidden">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 border-b border-outline-variant/60">
 <div>
 <span class="font-label-md text-label-md text-on-surface-variant block">Kode Tiket</span>
 <span class="font-headline-sm text-headline-sm text-primary font-bold">{{ $permohonan->kode_tiket }}</span>
@@ -100,7 +93,7 @@ Pastikan kode tiket yang Anda masukkan benar. Silakan periksa ulang kode tiket d
 </div>
 
 <aside class="space-y-6">
-<div class="bg-surface-container-lowest border border-indigo-subtle rounded-xl p-6">
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6">
 <h4 class="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2"><span class="material-symbols-outlined">track_changes</span>Arti Status</h4>
 <ul class="font-body-md text-body-md text-on-surface-variant space-y-3">
 @foreach ($statusInfo as $key => $info)
@@ -112,7 +105,7 @@ Pastikan kode tiket yang Anda masukkan benar. Silakan periksa ulang kode tiket d
 </ul>
 </div>
 
-<div class="bg-surface-container-lowest border border-indigo-subtle rounded-xl p-6">
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6">
 <h4 class="font-headline-sm text-headline-sm text-primary mb-2 flex items-center gap-2"><span class="material-symbols-outlined">help</span>Membutuhkan Bantuan?</h4>
 <p class="font-body-md text-body-md text-on-surface-variant mb-4">Hubungi PPID Kecamatan Tarakan Barat melalui kanal yang tersedia.</p>
 <a class="inline-flex items-center gap-1 text-secondary font-label-bold text-label-bold hover:underline" href="{{ route('sp4n') }}">

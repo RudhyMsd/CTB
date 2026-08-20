@@ -4,15 +4,15 @@
 
 @section('content')
 
+<x-public.page-hero
+    eyebrow="Profil"
+    title="Tentang Kami"
+    subtitle="Mengenal lebih dekat identitas, peran, serta komitmen Kecamatan Tarakan Barat dalam melayani masyarakat."
+    icon="account_balance"
+    crumb="Tentang Kami"
+/>
+
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<section class="mb-stack-lg pt-stack-lg reveal">
-<div class="max-w-3xl">
-<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Tentang Kami</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">
-Mengenal lebih dekat identitas, peran, serta komitmen Kecamatan Tarakan Barat dalam melayani masyarakat.
-</p>
-</div>
-</section>
 <section class="col-span-4 md:col-span-12 mb-stack-lg grid grid-cols-1 md:grid-cols-12 gap-gutter">
 <div class="md:col-span-7 flex flex-col justify-center">
 <h2 class="font-headline-lg text-headline-lg text-primary mb-6">Tentang Tarakan Barat</h2>
@@ -21,7 +21,7 @@ Mengenal lebih dekat identitas, peran, serta komitmen Kecamatan Tarakan Barat da
 </div>
 </div>
 <div class="md:col-span-5">
-<div class="rounded-xl overflow-hidden border border-indigo-subtle shadow-sm h-full min-h-[300px]">
+<div class="rounded-xl overflow-hidden border border-outline-variant/60 shadow-sm h-full min-h-[300px]">
 @if ($officeImage = media_url($siteSettings['about_office_image'] ?? null))
 <img class="w-full h-full object-cover" src="{{ $officeImage }}" alt="Gedung Kecamatan Tarakan Barat">
 @else
@@ -43,7 +43,7 @@ $tugasFungsi = [
 ];
 @endphp
 @foreach ($tugasFungsi as $tf)
-<div class="bg-surface-container-lowest border border-indigo-subtle rounded-xl p-6 hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] transition-shadow border-t-[3px] border-t-secondary relative overflow-hidden group">
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] transition-shadow border-t-[3px] border-t-secondary relative overflow-hidden group">
 <div class="mb-4 bg-surface-container-low w-12 h-12 rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
 <span class="material-symbols-outlined text-primary group-hover:text-on-primary transition-colors duration-300" data-icon="{{ $tf['icon'] }}">{{ $tf['icon'] }}</span>
 </div>

@@ -4,37 +4,28 @@
 
 @section('content')
 
+<x-public.page-hero
+    eyebrow="SP4N-LAPOR!"
+    title="{{ $siteSettings['sp4n_title'] }}"
+    subtitle="{{ $siteSettings['sp4n_description'] }}"
+    icon="campaign"
+    crumb="SP4N-LAPOR!"
+/>
+
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<!-- Hero Section -->
-<section class="mt-stack-lg mb-stack-lg flex flex-col md:flex-row items-center gap-gutter">
-<div class="md:w-1/2 flex flex-col items-start gap-stack-md">
-<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">
-                    {{ $siteSettings['sp4n_title'] }}
-                </h1>
-<p class="font-headline-md text-headline-md text-on-surface-variant">
-                    {{ $siteSettings['sp4n_subtitle'] }}
-                </p>
-<p class="font-body-lg text-body-lg text-on-surface-variant mb-4">
-                    {{ $siteSettings['sp4n_description'] }}
-                </p>
-<a class="inline-flex items-center justify-center bg-primary text-on-primary font-label-bold text-label-bold px-8 py-4 rounded-lg hover:shadow-[0_4px_12px_rgba(0,32,69,0.15)] transition-all" href="{{ $siteSettings['sp4n_lapor_url'] ?? '#' }}" rel="noopener noreferrer" target="_blank">
-                    LAPORKAN SEKARANG
-                    <span class="material-symbols-outlined ml-2 icon-stroke" data-icon="arrow_forward">arrow_forward</span>
-</a>
-</div>
-<div class="md:w-1/2 w-full h-[400px] rounded-xl overflow-hidden shadow-sm border border-indigo-subtle relative">
 @if ($sp4nHero = media_url($siteSettings['sp4n_hero_image'] ?? null))
-<img class="w-full h-full object-cover absolute inset-0" src="{{ $sp4nHero }}" alt="SP4N LAPOR">
-@else
-<div class="w-full h-full absolute inset-0 bg-surface-container-high flex items-center justify-center">
-<span class="material-symbols-outlined text-[96px] text-primary-fixed-dim">report</span>
+<div class="max-w-4xl mx-auto -mt-10 relative z-20 rounded-2xl overflow-hidden shadow-float ring-1 ring-outline-variant/40">
+    <img class="w-full object-cover" src="{{ $sp4nHero }}" alt="SP4N LAPOR">
 </div>
 @endif
-<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+<div class="flex justify-center -mt-6 relative z-20 mb-stack-lg">
+    <a class="inline-flex items-center justify-center gap-2 rounded-full bg-secondary text-on-secondary font-label-bold text-label-bold px-8 py-4 shadow-float transition-all hover:bg-secondary-hover hover:-translate-y-0.5 active:scale-[.98]" href="{{ $siteSettings['sp4n_lapor_url'] ?? '#' }}" rel="noopener noreferrer" target="_blank">
+        LAPORKAN SEKARANG
+        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+    </a>
 </div>
-</section>
 <!-- What is SP4N LAPOR -->
-<section class="mb-stack-lg bg-surface rounded-xl p-stack-lg border border-indigo-subtle shadow-sm hover:shadow-[0_8px_24px_rgba(0,32,69,0.04)] transition-shadow">
+<section class="mb-stack-lg bg-surface rounded-xl p-stack-lg border border-outline-variant/60 shadow-sm hover:shadow-[0_8px_24px_rgba(0,32,69,0.04)] transition-shadow">
 <div class="max-w-3xl">
 <h2 class="font-headline-lg text-headline-lg text-primary mb-stack-md">{{ $siteSettings['sp4n_intro_title'] }}</h2>
 @php
@@ -60,7 +51,7 @@ $jenis = [
 ];
 @endphp
 @foreach ($jenis as $item)
-<div class="bg-surface-lowest rounded-xl p-stack-md border border-indigo-subtle hover:shadow-[0_8px_24px_rgba(0,32,69,0.04)] transition-shadow border-t-[3px] border-t-secondary relative overflow-hidden group">
+<div class="bg-surface-lowest rounded-xl p-stack-md border border-outline-variant/60 hover:shadow-[0_8px_24px_rgba(0,32,69,0.04)] transition-shadow border-t-[3px] border-t-secondary relative overflow-hidden group">
 <div class="absolute top-4 right-4 text-secondary/10 group-hover:text-secondary/20 transition-colors">
 <span class="material-symbols-outlined text-[64px]" data-icon="{{ $item['icon'] }}">{{ $item['icon'] }}</span>
 </div>

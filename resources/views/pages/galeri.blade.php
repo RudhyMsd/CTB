@@ -4,19 +4,23 @@
 
 @section('content')
 
+<x-public.page-hero
+    eyebrow="Informasi"
+    title="Galeri Foto"
+    subtitle="Dokumentasi kegiatan dan momen dari berbagai program serta agenda Pemerintah Kecamatan Tarakan Barat."
+    icon="photo_library"
+    crumb="Galeri"
+/>
+
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<header class="flex flex-col gap-stack-sm max-w-3xl reveal">
-<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary">Galeri Foto</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">Dokumentasi kegiatan dan momen dari berbagai program serta agenda Pemerintah Kecamatan Tarakan Barat.</p>
-</header>
 
 <!-- Category Filters -->
-<div class="flex flex-wrap items-center gap-2 mt-stack-md pb-stack-md border-b border-indigo-subtle/50">
-<a class="font-label-sm text-label-sm px-4 py-2 rounded-full {{ ! request('kategori') ? 'bg-primary text-on-primary border border-primary' : 'bg-surface-container-lowest text-on-surface-variant border border-indigo-subtle hover:border-secondary hover:text-secondary' }} transition-all shadow-sm" href="{{ route('galeri') }}">
+<div class="flex flex-wrap items-center gap-2 mt-stack-md pb-stack-md border-b border-outline-variant/60/50">
+<a class="font-label-sm text-label-sm px-4 py-2 rounded-full {{ ! request('kategori') ? 'bg-primary text-on-primary border border-primary' : 'bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:border-secondary hover:text-secondary' }} transition-all shadow-sm" href="{{ route('galeri') }}">
                 Semua
             </a>
 @foreach ($categories as $cat)
-<a class="font-label-sm text-label-sm px-4 py-2 rounded-full {{ request('kategori') === $cat ? 'bg-primary text-on-primary border border-primary' : 'bg-surface-container-lowest text-on-surface-variant border border-indigo-subtle hover:border-secondary hover:text-secondary' }} transition-all" href="{{ route('galeri', ['kategori' => $cat]) }}">
+<a class="font-label-sm text-label-sm px-4 py-2 rounded-full {{ request('kategori') === $cat ? 'bg-primary text-on-primary border border-primary' : 'bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:border-secondary hover:text-secondary' }} transition-all" href="{{ route('galeri', ['kategori' => $cat]) }}">
                 {{ $cat }}
             </a>
 @endforeach
@@ -25,7 +29,7 @@
 <!-- Gallery Grid -->
 <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter mt-stack-lg">
 @forelse ($items as $item)
-<figure class="group relative rounded-2xl overflow-hidden bg-surface-container-lowest border border-indigo-subtle aspect-square">
+<figure class="group relative rounded-2xl overflow-hidden bg-surface-container-lowest border border-outline-variant/60 aspect-square">
 @if ($img = media_url($item->image))
 <a href="{{ $img }}" target="_blank" rel="noopener" class="block w-full h-full">
 <img class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105" loading="lazy" src="{{ $img }}" alt="{{ $item->title }}">
@@ -50,7 +54,7 @@
 </div>
 </figure>
 @empty
-<div class="sm:col-span-2 lg:col-span-3 bg-surface-container-lowest border border-indigo-subtle rounded-2xl p-10 text-center">
+<div class="sm:col-span-2 lg:col-span-3 bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-10 text-center">
 <span class="material-symbols-outlined text-[48px] text-primary-fixed-dim">photo_library</span>
 <p class="font-body-md text-body-md text-on-surface-variant mt-4">Belum ada galeri untuk ditampilkan.</p>
 </div>

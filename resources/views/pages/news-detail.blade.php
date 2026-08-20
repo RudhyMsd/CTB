@@ -4,19 +4,18 @@
 
 @section('content')
 
-<div class="max-w-container-max mx-auto px-margin-desktop">
-<!-- Breadcrumbs -->
-<nav class="mb-stack-md flex text-on-surface-variant text-label-sm font-label-sm items-center gap-2 pt-stack-lg">
-<a class="hover:text-primary transition-colors" href="{{ route('home') }}">Beranda</a>
-<span class="material-symbols-outlined text-[16px]">chevron_right</span>
-<a class="hover:text-primary transition-colors" href="{{ route('news') }}">Berita</a>
-<span class="material-symbols-outlined text-[16px]">chevron_right</span>
-<span class="text-primary font-medium line-clamp-1">{{ $item->title }}</span>
-</nav>
+<x-public.page-hero
+    eyebrow="Berita"
+    title="{{ $item->title }}"
+    icon="newspaper"
+    crumb="Detail Berita"
+/>
 
-<article class="bg-surface-container-lowest border border-indigo-subtle rounded-2xl overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl overflow-hidden">
 <!-- Header -->
-<header class="p-6 md:p-10 border-b border-indigo-subtle">
+<header class="p-6 md:p-10 border-b border-outline-variant/60">
 <div class="flex flex-wrap items-center gap-3 mb-4 text-on-surface-variant">
 @if ($item->category)
 <span class="font-label-sm text-label-sm bg-surface-container py-1 px-2.5 rounded-full text-primary-container">{{ $item->category }}</span>
@@ -54,7 +53,7 @@
 {!! nl2br(e($item->content)) !!}
 </div>
 
-<div class="mt-10 pt-6 border-t border-indigo-subtle flex items-center justify-between flex-wrap gap-4">
+<div class="mt-10 pt-6 border-t border-outline-variant/60 flex items-center justify-between flex-wrap gap-4">
 <a href="{{ route('news') }}" class="inline-flex items-center gap-2 font-label-bold text-label-bold text-secondary hover:text-secondary-fixed-dim transition-colors">
 <span class="material-symbols-outlined text-[18px]">arrow_back</span>
                     Kembali ke Berita

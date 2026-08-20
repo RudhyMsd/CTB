@@ -4,17 +4,15 @@
 
 @section('content')
 
+<x-public.page-hero
+    eyebrow="Profil"
+    title="Visi &amp; Misi"
+    subtitle="Arah dan komitmen pelayanan yang menjadi pedoman bagi seluruh jajaran."
+    icon="flag"
+    crumb="Visi &amp; Misi"
+/>
+
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<section class="mb-stack-lg">
-<div class="relative rounded-xl overflow-hidden p-8 bg-surface-container border border-indigo-subtle">
-<div>
-<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Visi &amp; Misi</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">
-Arah dan komitmen pelayanan yang menjadi pedoman bagi seluruh jajaran.
-</p>
-</div>
-</div>
-</section>
 
 <section class="col-span-4 md:col-span-12 mb-stack-lg">
 <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
@@ -32,7 +30,7 @@ Arah dan komitmen pelayanan yang menjadi pedoman bagi seluruh jajaran.
 </p>
 </div>
 </div>
-<div class="md:col-span-7 bg-surface-container-lowest rounded-xl p-8 border border-indigo-subtle shadow-sm">
+<div class="md:col-span-7 bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/60 shadow-sm">
 <div class="flex items-center gap-3 mb-6">
 <span class="material-symbols-outlined text-primary" data-icon="track_changes">track_changes</span>
 <h2 class="font-headline-md text-headline-md text-primary">Misi Strategis</h2>

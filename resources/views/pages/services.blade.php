@@ -4,24 +4,27 @@
 
 @section('content')
 
+<x-public.page-hero
+    eyebrow="Layanan"
+    title="Direktori Layanan Publik"
+    subtitle="Pusat informasi dan persyaratan layanan administrasi kependudukan dan perizinan di lingkungan Pemerintah Kecamatan Tarakan Barat. Akses formulir dan panduan lengkap di sini."
+    icon="description"
+    crumb="Layanan"
+/>
+
 <div class="max-w-container-max mx-auto px-margin-desktop pb-stack-lg">
-<!-- Page Header -->
-<div class="mb-stack-lg pt-stack-lg reveal">
-<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-stack-sm">Direktori Layanan Publik</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Pusat informasi dan persyaratan layanan administrasi kependudukan dan perizinan di lingkungan Pemerintah Kecamatan Tarakan Barat. Akses formulir dan panduan lengkap di sini.</p>
-</div>
 <!-- Search and Filter Bar -->
-<form method="GET" action="{{ route('services') }}" class="bg-surface-container-lowest border border-indigo-subtle rounded-xl p-4 mb-stack-lg flex flex-col md:flex-row gap-4 items-center justify-between">
+<form method="GET" action="{{ route('services') }}" class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 mb-stack-lg flex flex-col md:flex-row gap-4 items-center justify-between">
 <div class="relative w-full md:w-1/2">
 <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
-<input name="q" value="{{ request('q') }}" class="w-full pl-12 pr-4 py-3 rounded-lg border border-indigo-subtle focus:border-secondary focus:ring-2 focus:ring-secondary/10 font-body-md bg-surface-bright outline-none transition-all" placeholder="Cari layanan (mis: Surat Keterangan Domisili)" type="text"/>
+<input name="q" value="{{ request('q') }}" class="w-full pl-12 pr-4 py-3 rounded-lg border border-outline-variant/60 focus:border-secondary focus:ring-2 focus:ring-secondary/10 font-body-md bg-surface-bright outline-none transition-all" placeholder="Cari layanan (mis: Surat Keterangan Domisili)" type="text"/>
 </div>
 <button type="submit" class="px-6 py-3 rounded-lg bg-primary text-on-primary font-label-bold text-label-bold hover:bg-primary-container transition-colors whitespace-nowrap">Cari Layanan</button>
 </form>
 <!-- Service Bento Grid -->
 <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
 @forelse ($layanan as $index => $layananItem)
-<div class="{{ $index % 3 === 1 ? 'md:col-span-4' : ($index % 3 === 0 ? 'md:col-span-8' : 'md:col-span-12') }} bg-surface-container-lowest rounded-[16px] border border-indigo-subtle card-hover overflow-hidden flex flex-col relative group">
+<div class="{{ $index % 3 === 1 ? 'md:col-span-4' : ($index % 3 === 0 ? 'md:col-span-8' : 'md:col-span-12') }} bg-surface-container-lowest rounded-[16px] border border-outline-variant/60 card-hover overflow-hidden flex flex-col relative group">
 <div class="absolute top-0 left-0 w-full h-1 {{ $index % 2 === 0 ? 'bg-secondary' : 'bg-primary' }}"></div>
 <div class="p-6 md:p-8 flex-grow">
 <div class="flex items-center gap-3 mb-6">
@@ -58,7 +61,7 @@ $req = collect(preg_split('/\r\n|\r|\n/', (string) $layananItem->requirements))-
 </div>
 </div>
 @empty
-<div class="md:col-span-12 bg-surface-container-lowest rounded-[16px] border border-indigo-subtle p-10 text-center">
+<div class="md:col-span-12 bg-surface-container-lowest rounded-[16px] border border-outline-variant/60 p-10 text-center">
 <p class="font-body-md text-body-md text-on-surface-variant">Belum ada layanan yang tersedia.</p>
 </div>
 @endforelse

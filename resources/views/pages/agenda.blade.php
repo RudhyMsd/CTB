@@ -4,14 +4,18 @@
 
 @section('content')
 
+<x-public.page-hero
+    eyebrow="Informasi"
+    title="Agenda Kegiatan"
+    subtitle="Jadwal kegiatan dan even resmi yang akan dilaksanakan oleh Pemerintah Kecamatan Tarakan Barat."
+    icon="event"
+    crumb="Agenda"
+/>
+
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<header class="flex flex-col gap-stack-sm max-w-3xl mb-stack-lg reveal">
-<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary">Agenda Kegiatan</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">Jadwal kegiatan dan even resmi yang akan dilaksanakan oleh Pemerintah Kecamatan Tarakan Barat.</p>
-</header>
 
 @forelse ($items as $index => $item)
-<article class="bg-surface-container-lowest border border-indigo-subtle rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] transition-all duration-300 {{ $index > 0 ? 'mt-gutter' : '' }}">
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] transition-all duration-300 {{ $index > 0 ? 'mt-gutter' : '' }}">
 <!-- Date block -->
 <div class="shrink-0 w-full sm:w-24 text-center bg-surface-variant rounded-xl py-4 px-3">
 <div class="font-display-lg text-display-lg text-primary leading-none" style="font-size: 2.25rem;">{{ $item->event_date->format('d') }}</div>
@@ -35,7 +39,7 @@
 </div>
 </article>
 @empty
-<div class="bg-surface-container-lowest border border-indigo-subtle rounded-2xl p-10 text-center">
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-10 text-center">
 <span class="material-symbols-outlined text-[48px] text-primary-fixed-dim">event_available</span>
 <p class="font-body-md text-body-md text-on-surface-variant mt-4">Belum ada agenda kegiatan untuk saat ini. Silakan kembali lagi nanti.</p>
 </div>

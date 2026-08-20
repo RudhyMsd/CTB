@@ -4,21 +4,19 @@
 
 @section('content')
 
+<x-public.page-hero
+    eyebrow="Profil"
+    title="Daftar Kelurahan"
+    subtitle="Kelurahan yang berada dalam wilayah Kecamatan Tarakan Barat beserta informasi kontak."
+    icon="location_city"
+    crumb="Daftar Kelurahan"
+/>
+
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<section class="mb-stack-lg">
-<div class="relative rounded-xl overflow-hidden p-8 bg-surface-container border border-indigo-subtle">
-<div>
-<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Daftar Kelurahan</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant">
-Kelurahan yang berada dalam wilayah Kecamatan Tarakan Barat beserta informasi kontak.
-</p>
-</div>
-</div>
-</section>
 
 <section class="col-span-4 md:col-span-12 mb-stack-lg">
 @forelse ($kelurahan as $kel)
-<div class="flex flex-col md:flex-row gap-gutter bg-surface-container-lowest border border-indigo-subtle rounded-xl shadow-sm overflow-hidden mb-stack-md">
+<div class="flex flex-col md:flex-row gap-gutter bg-surface-container-lowest border border-outline-variant/60 rounded-xl shadow-sm overflow-hidden mb-stack-md">
 <div class="md:w-64 md:shrink-0 h-48 md:h-auto relative">
 @if ($img = media_url($kel->image))
 <img class="w-full h-full object-cover" src="{{ $img }}" alt="{{ $kel->name }}">
@@ -47,7 +45,7 @@ Kelurahan yang berada dalam wilayah Kecamatan Tarakan Barat beserta informasi ko
 </div>
 </div>
 @empty
-<div class="bg-surface-container-lowest border border-indigo-subtle rounded-xl p-8 text-center text-on-surface-variant">Belum ada data kelurahan.</div>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-8 text-center text-on-surface-variant">Belum ada data kelurahan.</div>
 @endforelse
 </section>
 

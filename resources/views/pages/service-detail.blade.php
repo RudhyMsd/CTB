@@ -4,26 +4,21 @@
 
 @section('content')
 
+<x-public.page-hero
+    eyebrow="Layanan"
+    title="{{ $layanan->title }}"
+    subtitle="{{ $layanan->description }}"
+    icon="description"
+    crumb="Detail Layanan"
+/>
+
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<!-- Breadcrumbs -->
-<nav class="mb-stack-md flex text-on-surface-variant text-label-sm font-label-sm items-center gap-2 pt-stack-lg">
-<a class="hover:text-primary transition-colors" href="{{ route('home') }}">Beranda</a>
-<span class="material-symbols-outlined text-[16px]">chevron_right</span>
-<a class="hover:text-primary transition-colors" href="{{ route('services') }}">Layanan Publik</a>
-<span class="material-symbols-outlined text-[16px]">chevron_right</span>
-<span class="text-primary font-medium line-clamp-1">{{ $layanan->title }}</span>
-</nav>
-<!-- Page Header -->
-<div class="mb-stack-lg">
-<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">{{ $layanan->title }}</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">{{ $layanan->description }}</p>
-</div>
 <!-- 2-Column Grid -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
 <!-- Left Column: Detailed Information (8 cols) -->
 <div class="lg:col-span-8 flex flex-col gap-stack-lg">
 <!-- Deskripsi Layanan -->
-<section class="bg-surface-container-lowest border border-indigo-subtle rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
 <div class="absolute top-0 left-0 w-full h-[3px] bg-secondary"></div>
 <h2 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
 <span class="material-symbols-outlined text-secondary">info</span>
@@ -36,7 +31,7 @@
 </section>
 <!-- Persyaratan -->
 @if ($requirements->count())
-<section class="bg-surface-container-lowest border border-indigo-subtle rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
 <div class="absolute top-0 left-0 w-full h-[3px] bg-secondary"></div>
 <h2 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
 <span class="material-symbols-outlined text-secondary">assignment</span>
@@ -53,7 +48,7 @@
 </section>
 @endif
 <!-- Prosedur (Stepped) -->
-<section class="bg-surface-container-lowest border border-indigo-subtle rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
 <div class="absolute top-0 left-0 w-full h-[3px] bg-secondary"></div>
 <h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
 <span class="material-symbols-outlined text-secondary">format_list_numbered</span>
@@ -79,7 +74,7 @@
 <!-- Right Column: Action Sidebar (4 cols) -->
 <div class="lg:col-span-4 flex flex-col gap-stack-md">
 <!-- Action Card -->
-<div class="bg-surface-container-lowest border border-indigo-subtle rounded-2xl p-6 sticky top-[100px] shadow-sm">
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 sticky top-[100px] shadow-sm">
 <h3 class="font-headline-md text-headline-md text-primary mb-4">Panduan &amp; Informasi</h3>
 <p class="font-body-md text-body-md text-on-surface-variant mb-6">Silakan hubungi petugas pelayanan di loket atau gunakan kontak resmi kecamatan untuk informasi lebih lanjut.</p>
 <a href="{{ route('services') }}" class="flex items-center justify-center gap-2 w-full bg-primary text-on-primary font-label-bold text-label-bold py-3 px-4 rounded-lg hover:bg-primary-container transition-colors mb-4">
@@ -90,7 +85,7 @@
 <span class="material-symbols-outlined" style="font-variation-settings: 'wght' 400;">mail</span>
                         Tanya Petugas
                     </a>
-<div class="mt-6 pt-6 border-t border-indigo-subtle">
+<div class="mt-6 pt-6 border-t border-outline-variant/60">
 <div class="flex items-center gap-3 mb-3">
 <div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-primary">
 <span class="material-symbols-outlined">schedule</span>
