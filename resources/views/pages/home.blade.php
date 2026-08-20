@@ -21,7 +21,7 @@
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-fixed opacity-70"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary-fixed"></span>
                 </span>
-                <span class="font-label-sm text-label-sm text-on-primary/90">Portal Resmi Pemerintah Kota Tarakan</span>
+                <span class="font-label-sm text-label-sm text-on-primary/90">Sarana Informasi dan Pelayanan Publik</span>
             </div>
 
             <h1 class="font-display-lg text-display-lg-mobile lg:text-display-lg leading-[1.04] tracking-tight">
