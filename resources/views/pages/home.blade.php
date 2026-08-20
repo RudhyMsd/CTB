@@ -56,18 +56,7 @@
         {{-- Right: stacked card-deck banner --}}
         <div class="lg:col-span-5 relative self-center flex flex-col items-center mt-12 lg:mt-0">
 
-            {{-- floating accents --}}
-            <div class="absolute -left-2 md:left-auto md:-left-8 top-2 md:top-6 -rotate-3 rounded-2xl bg-on-primary shadow-float ring-1 ring-outline-variant/40 px-4 py-3 flex items-center gap-3 z-30">
-                <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
-                    <span class="material-symbols-outlined text-secondary">location_city</span>
-                </div>
-                <div>
-                    <div class="font-headline-sm text-headline-sm text-primary leading-none">Tarakan Barat</div>
-                    <div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Kalimantan Utara</div>
-                </div>
-            </div>
-
-            <div class="absolute -right-2 md:right-auto md:-right-6 bottom-40 md:bottom-16 rotate-3 rounded-2xl bg-secondary-fixed text-on-secondary-fixed shadow-float px-4 py-2.5 z-30">
+            <div class="absolute -right-2 md:right-auto md:-right-6 top-44 md:top-20 rotate-3 rounded-2xl bg-secondary-fixed text-on-secondary-fixed shadow-float px-4 py-2.5 z-30">
                 <div class="font-label-bold text-headline-sm leading-none">
                     {{ number_format((int) ($siteSettings['jumlah_penduduk'] ?? 0), 0, ".", ".") }}
                 </div>
@@ -85,15 +74,6 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
                 </div>
                 @endforeach
-
-                <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur px-3 py-1.5 ring-1 ring-white/20">
-                    <span class="material-symbols-outlined text-[16px] text-secondary-fixed">auto_awesome</span>
-                    <div class="flex gap-1.5">
-                        @foreach ($slides as $i => $slide)
-                            <span class="h-1.5 rounded-full transition-all duration-500 {{ $i === 0 ? 'w-5 bg-secondary-fixed' : 'w-1.5 bg-white/30' }}" data-deck-dot=""></span>
-                        @endforeach
-                    </div>
-                </div>
             </div>
         </div>
     </div>
