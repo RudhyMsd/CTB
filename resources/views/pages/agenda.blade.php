@@ -5,7 +5,7 @@
 @section('content')
 
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<header class="flex flex-col gap-stack-sm max-w-3xl mb-stack-lg">
+<header class="flex flex-col gap-stack-sm max-w-3xl mb-stack-lg reveal">
 <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary">Agenda Kegiatan</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant">Jadwal kegiatan dan even resmi yang akan dilaksanakan oleh Pemerintah Kecamatan Tarakan Barat.</p>
 </header>

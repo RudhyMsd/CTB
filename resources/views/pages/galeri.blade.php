@@ -5,7 +5,7 @@
 @section('content')
 
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<header class="flex flex-col gap-stack-sm max-w-3xl">
+<header class="flex flex-col gap-stack-sm max-w-3xl reveal">
 <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary">Galeri Foto</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant">Dokumentasi kegiatan dan momen dari berbagai program serta agenda Pemerintah Kecamatan Tarakan Barat.</p>
 </header>

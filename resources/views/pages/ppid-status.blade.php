@@ -14,7 +14,7 @@ $statusInfo = [
 @section('content')
 
 <!-- Hero -->
-<section class="relative bg-surface-container-lowest border-b border-indigo-subtle overflow-hidden">
+<section class="relative bg-surface-container-lowest border-b border-indigo-subtle overflow-hidden reveal">
 <div class="absolute inset-0 batik-pattern opacity-50"></div>
 <div class="max-w-container-max mx-auto px-margin-desktop py-16 md:py-24 relative z-10 text-center max-w-3xl">
 <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full text-primary font-label-bold text-label-sm border border-indigo-subtle mb-4">

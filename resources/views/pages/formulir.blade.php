@@ -6,7 +6,7 @@
 
 <div class="max-w-container-max mx-auto px-margin-desktop">
 <!-- Page Header -->
-<div class="mb-stack-lg pt-stack-lg">
+<div class="mb-stack-lg pt-stack-lg reveal">
 <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-stack-sm">Download Formulir</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Unduh formulir resmi yang tersedia di Pemerintah Kecamatan Tarakan Barat. Pilih formulir, lalu klik tombol unduh untuk mengunduh file PDF.</p>
 </div>

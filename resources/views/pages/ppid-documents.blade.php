@@ -6,7 +6,7 @@
 
 <div class="max-w-container-max mx-auto px-margin-desktop">
 <!-- Page Header -->
-<div class="mb-stack-lg pt-stack-lg">
+<div class="mb-stack-lg pt-stack-lg reveal">
 <h1 class="font-headline-lg text-headline-lg text-primary mb-stack-sm">Repositori Dokumen PPID</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Akses publikasi, laporan, dan dokumen resmi dari Pejabat Pengelola Informasi dan Dokumentasi (PPID) Kecamatan Tarakan Barat sebagai wujud transparansi tata kelola pemerintahan.</p>
 </div>

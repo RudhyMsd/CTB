@@ -6,7 +6,7 @@
 
 <div class="max-w-container-max mx-auto px-margin-desktop">
 <!-- Page Header -->
-<header class="flex flex-col gap-stack-sm max-w-3xl">
+<header class="flex flex-col gap-stack-sm max-w-3xl reveal">
 <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary">Berita &amp; Informasi Publik</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant">Kumpulan kabar terbaru, pengumuman resmi, dan liputan kegiatan dari lingkungan Pemerintah Kecamatan Tarakan Barat.</p>
 </header>

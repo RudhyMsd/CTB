@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap');
 
 @import 'tailwindcss';
 
@@ -16,7 +16,7 @@
     --color-on-tertiary-fixed-variant: #5f4100;
     --color-tertiary-fixed-dim: #f8bc4b;
     --color-on-primary: #ffffff;
-    --color-surface: #f9f9ff;
+    --color-surface: #f3f7fc;
     --color-on-primary-fixed: #001b3c;
     --color-success-accessible: #38A169;
     --color-on-primary-fixed-variant: #2d476f;
@@ -28,27 +28,27 @@
     --color-inverse-primary: #adc7f7;
     --color-on-tertiary-container: #cb9524;
     --color-on-secondary-fixed-variant: #004f50;
-    --color-background: #f9f9ff;
-    --color-surface-container: #e7eeff;
+    --color-background: #f3f7fc;
+    --color-surface-container: #e5edf9;
     --color-on-tertiary-fixed: #271900;
-    --color-primary: #002045;
+    --color-primary: #00245a;
     --color-outline-variant: #c4c6cf;
-    --color-surface-container-high: #dee8ff;
+    --color-surface-container-high: #dbe6f6;
     --color-indigo-subtle: #E2E8F0;
-    --color-surface-bright: #f9f9ff;
+    --color-surface-bright: #f8faff;
     --color-on-secondary-container: #1a6d6e;
     --color-error-alert: #E53E3E;
     --color-on-tertiary: #ffffff;
-    --color-surface-variant: #d9e3f9;
-    --color-surface-container-low: #f0f3ff;
+    --color-surface-variant: #d8e3f7;
+    --color-surface-container-low: #edf2fb;
     --color-secondary-fixed-dim: #89d3d4;
     --color-surface-container-lowest: #ffffff;
     --color-on-surface: #121c2c;
     --color-on-surface-variant: #43474e;
-    --color-surface-light: #F7FAFC;
+    --color-surface-light: #eef4fb;
     --color-secondary-container: #a2eded;
     --color-tertiary-fixed: #ffdeaa;
-    --color-primary-container: #1a365d;
+    --color-primary-container: #1a3a6e;
     --color-inverse-surface: #273141;
     --color-primary-fixed: #d6e3ff;
     --color-on-secondary: #ffffff;
@@ -61,7 +61,7 @@
     --color-surface-dim: #d0daf0;
     --color-surface-container-highest: #d9e3f9;
     --color-on-error: #ffffff;
-    --color-secondary: #13696a;
+    --color-secondary: #0f6e70;
 
     /* =========================
        CTB — Border Radius
@@ -95,12 +95,12 @@
     --font-label-bold: 'Inter', sans-serif;
     --font-label-sm: 'Inter', sans-serif;
 
-    --font-display-lg-mobile: 'Plus Jakarta Sans', sans-serif;
-    --font-headline-sm: 'Plus Jakarta Sans', sans-serif;
-    --font-headline-md: 'Plus Jakarta Sans', sans-serif;
-    --font-display-lg: 'Plus Jakarta Sans', sans-serif;
-    --font-headline-lg: 'Plus Jakarta Sans', sans-serif;
-    --font-headline-lg-mobile: 'Plus Jakarta Sans', sans-serif;
+    --font-display-lg-mobile: 'Outfit', sans-serif;
+    --font-headline-sm: 'Outfit', sans-serif;
+    --font-headline-md: 'Outfit', sans-serif;
+    --font-display-lg: 'Outfit', sans-serif;
+    --font-headline-lg: 'Outfit', sans-serif;
+    --font-headline-lg-mobile: 'Outfit', sans-serif;
 
     /* =========================
        CTB — Font Sizes
@@ -119,14 +119,15 @@
     --text-label-bold--letter-spacing: 0.02em;
     --text-label-bold--font-weight: 600;
 
-    --text-display-lg-mobile: 32px;
+    --text-display-lg-mobile: 34px;
     --text-display-lg-mobile--line-height: 40px;
-    --text-display-lg-mobile--letter-spacing: -0.01em;
+    --text-display-lg-mobile--letter-spacing: -0.02em;
     --text-display-lg-mobile--font-weight: 700;
 
     --text-headline-md: 24px;
-    --text-headline-md--line-height: 32px;
+    --text-headline-md--line-height: 30px;
     --text-headline-md--font-weight: 600;
+    --text-headline-md--letter-spacing: -0.01em;
 
     --text-headline-sm: 18px;
     --text-headline-sm--line-height: 24px;
@@ -141,18 +142,61 @@
     --text-body-sm--font-weight: 400;
 
     --text-headline-lg-mobile: 28px;
-    --text-headline-lg-mobile--line-height: 36px;
-    --text-headline-lg-mobile--letter-spacing: -0.01em;
+    --text-headline-lg-mobile--line-height: 34px;
+    --text-headline-lg-mobile--letter-spacing: -0.015em;
     --text-headline-lg-mobile--font-weight: 700;
 
     --text-display-lg: 48px;
-    --text-display-lg--line-height: 60px;
-    --text-display-lg--letter-spacing: -0.02em;
+    --text-display-lg--line-height: 56px;
+    --text-display-lg--letter-spacing: -0.03em;
     --text-display-lg--font-weight: 700;
 
     --text-headline-lg: 32px;
-    --text-headline-lg--line-height: 40px;
+    --text-headline-lg--line-height: 38px;
     --text-headline-lg--font-weight: 700;
+    --text-headline-lg--letter-spacing: -0.02em;
+}
+
+/* =========================
+   CTB — Entry & Reveal Motion
+   ========================= */
+
+.fade-in {
+    animation: ctb-fade 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-stagger > * {
+    opacity: 0;
+    animation: ctb-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-stagger > *:nth-child(2) { animation-delay: 0.15s; }
+.hero-stagger > *:nth-child(3) { animation-delay: 0.25s; }
+.hero-stagger > *:nth-child(4) { animation-delay: 0.35s; }
+.hero-stagger > *:nth-child(5) { animation-delay: 0.45s; }
+
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-d, 0s);
+    will-change: opacity, transform;
+}
+
+.reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes ctb-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes ctb-rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 /* =========================
@@ -180,4 +224,22 @@
 
 [x-cloak] {
     display: none !important;
+}
+
+/* =========================
+   CTB — Reduced Motion (accessibility)
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal, .hero-stagger > * {
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }

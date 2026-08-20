@@ -5,7 +5,7 @@
 @section('content')
 
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<section class="pt-stack-lg">
+<section class="pt-stack-lg reveal">
 <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Profil PPID</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant">
 Pejabat Pengelola Informasi dan Dokumentasi (PPID) Kecamatan Tarakan Barat.

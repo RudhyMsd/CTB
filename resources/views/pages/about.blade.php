@@ -5,7 +5,7 @@
 @section('content')
 
 <div class="max-w-container-max mx-auto px-margin-desktop">
-<section class="mb-stack-lg pt-stack-lg">
+<section class="mb-stack-lg pt-stack-lg reveal">
 <div class="max-w-3xl">
 <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Tentang Kami</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant">

@@ -6,7 +6,7 @@
 
 <div class="max-w-container-max mx-auto px-margin-desktop pb-stack-lg">
 <!-- Page Header -->
-<div class="mb-stack-lg pt-stack-lg">
+<div class="mb-stack-lg pt-stack-lg reveal">
 <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-stack-sm">Direktori Layanan Publik</h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">Pusat informasi dan persyaratan layanan administrasi kependudukan dan perizinan di lingkungan Pemerintah Kecamatan Tarakan Barat. Akses formulir dan panduan lengkap di sini.</p>
 </div>
