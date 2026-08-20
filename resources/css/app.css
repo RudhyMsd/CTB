@@ -228,7 +228,63 @@ body {
 }
 
 /* =========================
-   CTB — Entry & Reveal Motion
+   CTB — Cursor glow (desktop only)
+   ========================= */
+
+.ctb-cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 500px;
+    height: 500px;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 40;
+    background: radial-gradient(circle,
+        rgba(14, 124, 134, 0.30) 0%,
+        rgba(45, 71, 111, 0.16) 40%,
+        rgba(173, 199, 247, 0.10) 55%,
+        transparent 72%);
+    mix-blend-mode: screen;
+    will-change: transform;
+}
+
+/* =========================
+   CTB — Drifting background blobs
+   ========================= */
+
+@keyframes ctb-drift-a {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50%      { transform: translate3d(60px, -40px, 0) scale(1.18); }
+}
+
+@keyframes ctb-drift-b {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50%      { transform: translate3d(-70px, 50px, 0) scale(1.12); }
+}
+
+.ctb-blob-a { animation: ctb-drift-a 18s ease-in-out infinite; }
+.ctb-blob-b { animation: ctb-drift-b 24s ease-in-out infinite; }
+
+/* =========================
+   CTB — Marquee ticker
+   ========================= */
+
+@keyframes ctb-marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+.ctb-marquee-track {
+    animation: ctb-marquee 32s linear infinite;
+}
+
+.ctb-marquee:hover .ctb-marquee-track {
+    animation-play-state: paused;
+}
+
+/* =========================
+   CTB — Pattern & helpers
    ========================= */
 
 .fade-in {

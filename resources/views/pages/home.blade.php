@@ -5,54 +5,67 @@
 @section('content')
 
 <!-- Hero Carousel -->
-<section id="heroCarousel" class="relative w-full overflow-hidden bg-primary pattern-hero min-h-[640px] lg:min-h-[100svh] flex items-center">
+<section id="heroCarousel" class="relative w-full overflow-hidden bg-primary text-on-primary pattern-hero min-h-[680px] lg:min-h-[100svh] flex items-center rounded-b-[2.5rem] lg:rounded-b-[4rem]">
 
-    {{-- Ambient glow --}}
-    <div class="absolute -top-32 -left-24 w-[40rem] h-[40rem] rounded-full bg-primary-tint/40 blur-3xl" aria-hidden="true"></div>
-    <div class="absolute bottom-0 right-0 w-[36rem] h-[36rem] rounded-full bg-secondary/20 blur-3xl translate-y-1/3" aria-hidden="true"></div>
+    {{-- Animated background blobs (moving) --}}
+    <div class="ctb-blob-a absolute -top-24 -left-20 w-[34rem] h-[34rem] rounded-full bg-primary-tint/45 blur-3xl" aria-hidden="true"></div>
+    <div class="ctb-blob-b absolute bottom-0 right-0 w-[30rem] h-[30rem] rounded-full bg-secondary/25 blur-3xl translate-y-1/4" aria-hidden="true"></div>
+    <div class="ctb-blob-a absolute top-1/3 right-1/4 w-72 h-72 rounded-full bg-primary-fixed-dim/15 blur-3xl" aria-hidden="true"></div>
 
-    <div class="relative z-10 px-4 lg:px-margin-desktop max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 py-16 lg:py-24">
+    <div class="relative z-10 px-4 lg:px-margin-desktop max-w-container-max mx-auto w-full lg:grid lg:grid-cols-12 gap-14 py-16 lg:py-24">
 
-        {{-- Left: editorial copy --}}
+        {{-- Left: editorial copy, slightly rotated pill --}}
         <div class="lg:col-span-7 flex flex-col justify-center hero-stagger">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 ring-1 ring-white/15 mb-6 w-max">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 ring-1 ring-white/20 -rotate-2 mb-7 w-max">
                 <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-fixed opacity-60"></span>
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-fixed opacity-70"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary-fixed"></span>
                 </span>
                 <span class="font-label-sm text-label-sm text-on-primary/90">Portal Resmi Pemerintah Kota Tarakan</span>
             </div>
 
-            <h1 class="font-display-lg text-display-lg-mobile lg:text-display-lg text-on-primary mb-6 leading-[1.05] tracking-tight">
-                Selamat Datang di Website Resmi <br class="hidden lg:block">
-                <span class="text-secondary-fixed">Kecamatan Tarakan Barat</span>
+            <h1 class="font-display-lg text-display-lg-mobile lg:text-display-lg leading-[1.04] tracking-tight">
+                Melayani dengan
+                <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary-fixed via-emerald-200 to-secondary-fixed">Hati, Bekerja</span>
+                <br><span>untuk Rakyat</span>
             </h1>
 
-            <p id="heroSlideTitle" class="font-body-lg text-body-lg text-on-primary/75 mb-10 max-w-2xl leading-relaxed">
+            <p id="heroSlideTitle" class="font-body-lg text-body-lg text-on-primary/80 mt-7 mb-10 max-w-2xl leading-relaxed">
                 {{ $slides->first()?->title ?? $siteSettings['tagline'] }}
             </p>
 
-            <div class="flex flex-wrap gap-4">
-                <a href="{{ route('services') }}" class="inline-flex items-center gap-2 rounded-full bg-on-primary px-7 py-3.5 font-label-bold text-label-bold text-primary shadow-float transition-all hover:-translate-y-0.5 hover:shadow-card active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed">
+            <div class="flex flex-wrap gap-3.5">
+                <a href="{{ route('services') }}" class="inline-flex items-center gap-2 rounded-full bg-on-primary px-7 py-3.5 font-label-bold text-label-bold text-primary shadow-float transition-all hover:-translate-y-0.5 hover:shadow-card active:scale-[.98] rotate-[0.5deg] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed">
                     Jelajahi Layanan
                     <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
                 </a>
-                <a href="{{ route('about') }}" class="inline-flex items-center gap-2 rounded-full border border-on-primary/30 px-7 py-3.5 font-label-bold text-label-bold text-on-primary transition-all hover:bg-white/10 hover:border-on-primary/50 active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed">
+                <a href="{{ route('about') }}" class="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-label-bold text-label-bold text-on-primary transition-all hover:bg-white/10 hover:border-white/50 active:scale-[.98] -rotate-[0.5deg] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed">
                     <span class="material-symbols-outlined text-[20px]">info</span>
                     Tentang Kecamatan
                 </a>
             </div>
+
+            {{-- mini trust row --}}
+            <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-on-primary/60">
+                <span class="inline-flex items-center gap-1.5 font-label-sm"><span class="material-symbols-outlined text-[16px] text-secondary-fixed">verified</span>Terpercaya &amp; Transparan</span>
+                <span class="inline-flex items-center gap-1.5 font-label-sm"><span class="material-symbols-outlined text-[16px] text-secondary-fixed">schedule</span>5 Kelurahan, 1 Pelayanan</span>
+            </div>
         </div>
 
-        {{-- Right: slideshow panel (desktop) --}}
+        {{-- Right: tilted slideshow panel (desktop) --}}
         <div class="hidden lg:block lg:col-span-5 relative self-center">
-            <div class="relative rounded-3xl overflow-hidden ring-1 ring-white/15 shadow-float aspect-[4/5]">
+            {{-- offset color card behind --}}
+            <div class="absolute -top-5 -right-4 w-40 h-40 rotate-6 rounded-2xl bg-secondary-fixed/15" aria-hidden="true"></div>
+
+            <div class="relative rotate-2 rounded-3xl overflow-hidden ring-1 ring-white/15 shadow-float aspect-[4/5] origin-bottom-right transition-transform duration-500 will-change-transform">
                 @foreach ($slides as $i => $slide)
                     <div class="hero-slide absolute inset-0 w-full h-full {{ $i === 0 ? 'hero-active' : '' }}" data-title="{{ $slide->title }}">
                         <div class="w-full h-full bg-cover bg-center kenburns" style="background-image: url('{{ media_url($slide->image) }}')"></div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/10 to-transparent"></div>
                     </div>
                 @endforeach
+
                 <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                     <div class="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur px-3 py-1.5 ring-1 ring-white/20">
                         <span class="material-symbols-outlined text-[16px] text-secondary-fixed">auto_awesome</span>
@@ -60,14 +73,14 @@
                     </div>
                     <div class="flex gap-1.5">
                         @foreach ($slides as $i => $slide)
-                            <span class="w-1.5 h-1.5 rounded-full {{ $i === 0 ? 'bg-secondary-fixed' : 'bg-white/30' }}"></span>
+                            <span class="h-1.5 rounded-full transition-all duration-500 {{ $i === 0 ? 'w-5 bg-secondary-fixed' : 'w-1.5 bg-white/30' }}" data-slide-dot=""></span>
                         @endforeach
                     </div>
                 </div>
             </div>
 
-            {{-- Floating trust chip --}}
-            <div class="absolute -bottom-6 -left-8 rounded-2xl bg-on-primary shadow-float ring-1 ring-outline-variant/40 p-4 flex items-center gap-3">
+            {{-- Floating trust chip (overlapping card edge) --}}
+            <div class="absolute -left-8 bottom-10 -rotate-3 rounded-2xl bg-on-primary shadow-float ring-1 ring-outline-variant/40 px-4 py-3 flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
                     <span class="material-symbols-outlined text-secondary">location_city</span>
                 </div>
@@ -75,6 +88,13 @@
                     <div class="font-headline-sm text-headline-sm text-primary leading-none">Tarakan Barat</div>
                     <div class="font-label-sm text-label-sm text-on-surface-variant mt-1">Kalimantan Utara</div>
                 </div>
+            </div>
+
+            <div class="absolute -right-6 top-1/4 rotate-3 rounded-2xl bg-secondary-fixed text-on-secondary-fixed shadow-float px-4 py-2.5">
+                <div class="font-label-bold text-headline-sm leading-none">
+                    {{ number_format((int) ($siteSettings['jumlah_penduduk'] ?? 0), 0, ".", ".") }}
+                </div>
+                <div class="font-label-sm text-on-secondary-fixed/80 mt-0.5">Penduduk</div>
             </div>
         </div>
     </div>
@@ -84,6 +104,7 @@
 (function () {
     var section = document.getElementById('heroCarousel');
     var slides = section ? section.querySelectorAll('.hero-slide') : [];
+    var dots = section ? section.querySelectorAll('[data-slide-dot]') : [];
     var titleEl = document.getElementById('heroSlideTitle');
     var current = 0, timer = null;
 
@@ -93,6 +114,9 @@
         current = i;
         slides.forEach(function (s, idx) {
             s.classList.toggle('hero-active', idx === i);
+        });
+        dots.forEach(function (d, idx) {
+            d.className = 'rounded-full transition-all duration-500 ' + (idx === i ? 'w-5 bg-secondary-fixed' : 'w-1.5 bg-white/30');
         });
         if (titleEl) titleEl.textContent = slides[i].getAttribute('data-title');
     }
@@ -112,39 +136,60 @@
 })();
 </script>
 
-<!-- Statistik Section -->
-<section class="relative z-20 -mt-10 lg:-mt-14 px-4 lg:px-margin-desktop max-w-container-max mx-auto mb-16">
-    <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-outline-variant/50 bg-on-primary rounded-2xl shadow-card ring-1 ring-outline-variant/40 overflow-hidden">
-        <div class="p-6 md:p-8 flex flex-col items-center text-center reveal" style="--reveal-d:.05s">
-            <span class="material-symbols-outlined text-[22px] text-secondary mb-2">group</span>
-            <h3 class="font-display-lg font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_penduduk'] ?? 0), 0, ".", ".") }}</h3>
+<!-- Marquee ticker -->
+<div class="relative max-w-container-max mx-auto px-4 lg:px-margin-desktop reveal">
+    <div class="ctb-marquee -mt-1 overflow-hidden rounded-2xl bg-primary text-on-primary shadow-card">
+        <div class="ctb-marquee-track flex whitespace-nowrap py-4 w-max">
+            @php $keywords = ['Pelayanan Publik', 'SP4N-LAPOR!', 'PPID', ($siteSettings['site_name'] ?? 'Pemerintah Kota Tarakan'), 'Aduan Masyarakat', 'Transparansi', '5 Kelurahan', 'Bersama untuk Rakyat']; @endphp
+            @for ($rep = 0; $rep < 2; $rep++)
+            <div class="flex items-center shrink-0">
+                @foreach ($keywords as $k)
+                    <span class="inline-flex items-center gap-2 mx-6 font-display-lg text-headline-md">
+                        <span class="text-secondary-fixed">✦</span>{{ $k }}
+                    </span>
+                @endforeach
+            </div>
+            @endfor
+        </div>
+    </div>
+</div>
+
+<!-- Statistik band -->
+<section class="relative z-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto my-14 lg:my-20">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6 lg:gap-x-10">
+        <div class="border-l-2 border-secondary pl-5 reveal" style="--reveal-d:.05s">
+            <span class="material-symbols-outlined text-secondary text-[22px] mb-2">group</span>
+            <div class="font-display-lg text-display-lg-mobile font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_penduduk'] ?? 0), 0, ".", ".") }}</div>
             <p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Penduduk</p>
         </div>
-        <div class="p-6 md:p-8 flex flex-col items-center text-center reveal" style="--reveal-d:.15s">
-            <span class="material-symbols-outlined text-[22px] text-secondary mb-2">family_home</span>
-            <h3 class="font-display-lg font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_kk'] ?? 0), 0, ".", ".") }}</h3>
+        <div class="border-l-2 border-primary pl-5 reveal" style="--reveal-d:.15s">
+            <span class="material-symbols-outlined text-primary text-[22px] mb-2">family_home</span>
+            <div class="font-display-lg text-display-lg-mobile font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_kk'] ?? 0), 0, ".", ".") }}</div>
             <p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Kepala Keluarga</p>
         </div>
-        <div class="p-6 md:p-8 flex flex-col items-center text-center reveal" style="--reveal-d:.25s">
-            <span class="material-symbols-outlined text-[22px] text-secondary mb-2">location_city</span>
-            <h3 class="font-display-lg font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_kelurahan'] ?? 0), 0, ".", ".") }}</h3>
+        <div class="border-l-2 border-secondary pl-5 reveal" style="--reveal-d:.25s">
+            <span class="material-symbols-outlined text-secondary text-[22px] mb-2">location_city</span>
+            <div class="font-display-lg text-display-lg-mobile font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_kelurahan'] ?? 0), 0, ".", ".") }}</div>
             <p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Kelurahan</p>
         </div>
-        <div class="p-6 md:p-8 flex flex-col items-center text-center reveal" style="--reveal-d:.35s">
-            <span class="material-symbols-outlined text-[22px] text-secondary mb-2">home_work</span>
-            <h3 class="font-display-lg font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_rt'] ?? 0), 0, ".", ".") }}</h3>
+        <div class="border-l-2 border-primary pl-5 reveal" style="--reveal-d:.35s">
+            <span class="material-symbols-outlined text-primary text-[22px] mb-2">home_work</span>
+            <div class="font-display-lg text-display-lg-mobile font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_rt'] ?? 0), 0, ".", ".") }}</div>
             <p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Rukun Tetangga (RT)</p>
         </div>
     </div>
 </section>
 
 <!-- Sambutan Camat -->
-<section class="py-10 lg:py-16 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-        <div class="lg:col-span-5 reveal relative">
-            <div class="absolute -top-4 -left-4 w-24 h-24 rounded-2xl bg-secondary-container/60" aria-hidden="true"></div>
-            <div class="absolute -bottom-5 -right-5 w-32 h-32 rounded-2xl bg-primary-container/60 -z-10" aria-hidden="true"></div>
-            <div class="relative rounded-2xl overflow-hidden shadow-card ring-1 ring-outline-variant/40 aspect-[4/5]">
+<section class="py-10 lg:py-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+        <div class="lg:col-span-5 reveal relative order-2 lg:order-1">
+            {{-- offset accent frame --}}
+            <div class="absolute -top-6 -left-6 w-28 h-28 -rotate-6 rounded-3xl bg-secondary-container/70" aria-hidden="true"></div>
+            <div class="absolute -bottom-6 -right-5 w-36 h-36 rotate-6 rounded-3xl bg-primary-container/70" aria-hidden="true"></div>
+
+            <div class="relative rotate-[-1.5deg] rounded-2xl overflow-hidden shadow-card ring-1 ring-outline-variant/40 aspect-[4/5]">
                 @if ($camatPhoto = media_url($siteSettings['camat_photo'] ?? null))
                     <img class="w-full h-full object-cover object-top" src="{{ $camatPhoto }}" alt="Foto Camat Tarakan Barat">
                 @else
@@ -153,22 +198,22 @@
                     </div>
                 @endif
             </div>
-            <div class="absolute bottom-4 left-4 rounded-xl bg-on-primary/95 backdrop-blur px-4 py-2.5 shadow-float">
+
+            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 rotate-1 rounded-2xl bg-on-primary shadow-float ring-1 ring-outline-variant/40 px-5 py-3 text-center">
                 <div class="font-headline-sm text-headline-sm text-primary">{{ $siteSettings['camat_name'] }}</div>
                 <div class="font-label-sm text-label-sm text-on-surface-variant">Camat Tarakan Barat</div>
             </div>
         </div>
 
-        <div class="lg:col-span-7 reveal">
+        <div class="lg:col-span-7 reveal order-1 lg:order-2">
             <div class="flex items-center gap-3 mb-4">
                 <div class="w-8 h-[2px] bg-secondary"></div>
                 <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest">Sambutan</span>
             </div>
             <h2 class="font-headline-lg text-headline-lg text-primary mb-5 max-w-xl">Satu Langkah Lebih Dekat dalam Pelayanan Publik</h2>
-            <div class="text-6xl font-display-lg font-bold text-secondary-fixed-dim leading-none mb-2">"</div>
-            <p class="font-headline-sm text-headline-sm italic text-on-surface-variant/90 mb-6 max-w-xl">{{ $siteSettings['sambutan_quote'] }}</p>
+            <p class="font-headline-sm text-headline-sm italic text-on-surface-variant/90 mb-6 max-w-xl leading-relaxed">“{{ $siteSettings['sambutan_quote'] }}”</p>
             <p class="font-body-md text-body-md text-on-surface-variant max-w-[65ch] leading-relaxed mb-8">{{ $siteSettings['sambutan_text'] }}</p>
-            <a href="{{ route('about') }}" class="inline-flex items-center gap-2 font-label-bold text-label-bold text-secondary hover:text-secondary-hover transition-colors group">
+            <a href="{{ route('about') }}" class="inline-flex items-center gap-2 font-label-bold text-label-bold rounded-full border border-outline-variant px-5 py-2.5 text-secondary hover:bg-primary/5 transition-colors">
                 Selengkapnya tentang kami
                 <span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
             </a>
@@ -176,16 +221,15 @@
     </div>
 </section>
 
-<!-- Layanan Utama Bento Grid -->
-<section class="py-10 lg:py-16 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
-    <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 reveal">
+<!-- Layanan Utama (editorial rows) -->
+<section class="py-10 lg:py-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-6 gap-4 reveal">
         <div>
             <div class="flex items-center gap-3 mb-3">
                 <div class="w-8 h-[2px] bg-secondary"></div>
                 <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest">Layanan</span>
             </div>
-            <h2 class="font-headline-lg text-headline-lg text-primary mb-2">Layanan Utama</h2>
-            <p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Akses cepat ke berbagai layanan administrasi publik yang sering dibutuhkan oleh masyarakat.</p>
+            <h2 class="font-headline-lg text-headline-lg text-primary">Layanan Utama</h2>
         </div>
         <a class="inline-flex items-center gap-2 font-label-bold text-label-bold text-secondary hover:text-secondary-hover transition-colors group" href="{{ route('services') }}">
             Lihat Semua Layanan
@@ -193,48 +237,44 @@
         </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="border-t border-outline-variant/70 divide-y divide-outline-variant/70 reveal">
         @forelse ($services as $index => $layanan)
-        @php
-            $tints = ['bg-secondary-container', 'bg-primary-container', 'bg-surface-container-high', 'bg-secondary-container'];
-            $accents = ['border-secondary', 'border-primary', 'border-primary-tint', 'border-secondary'];
-            $span = $index % 3 === 0 ? 'md:col-span-2' : '';
-        @endphp
-        <a class="{{ $span }} group relative rounded-2xl border border-outline-variant/60 border-t-4 {{ $accents[$index % 4] }} bg-on-primary p-7 md:p-8 shadow-card hover:shadow-float hover:-translate-y-1 transition-all duration-300 flex flex-col {{ $index % 3 === 0 ? 'min-h-[240px]' : 'min-h-[210px]' }} justify-between" style="--reveal-d:{{ ($index % 3) * 0.08 }}s" href="{{ route('service.detail', $layanan->slug) }}">
-            <div class="absolute top-0 right-0 w-20 h-20 rounded-bl-2xl {{ $tints[$index % 4] }}/60 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
-            <div class="w-12 h-12 rounded-2xl {{ $tints[$index % 4] }} flex items-center justify-center mb-5 transition-colors">
-                <span class="material-symbols-outlined text-2xl {{ $index % 2 === 0 ? 'text-secondary' : 'text-primary' }}">{{ $layanan->icon ?: 'description' }}</span>
-            </div>
-            <div>
-                <h3 class="font-headline-md text-headline-md text-primary mb-2 group-hover:text-secondary-hover transition-colors">{{ $layanan->title }}</h3>
-                <p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-3">{{ $layanan->description }}</p>
-                <span class="font-label-bold text-label-bold text-secondary inline-flex items-center gap-1">
-                    Akses Layanan
-                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+        @php $accents = ['text-secondary', 'text-primary', 'text-secondary', 'text-primary']; @endphp
+        <a href="{{ route('service.detail', $layanan->slug) }}" class="group flex items-center gap-5 md:gap-8 py-6 md:py-7 hover:bg-surface-container-low/40 transition-colors rounded-2xl -mx-2 px-2">
+            <span class="font-display-lg text-headline-lg font-bold {{ $accents[$index % 4] }} tabular-nums hidden sm:block">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+            <span class="w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-2xl {{ $index % 2 === 0 ? 'bg-secondary-container' : 'bg-primary-container' }} flex items-center justify-center transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105">
+                <span class="material-symbols-outlined text-2xl {{ $accents[$index % 4] }}">{{ $layanan->icon ?: 'description' }}</span>
+            </span>
+            <span class="flex-1 min-w-0">
+                <h3 class="font-headline-md text-headline-md text-primary group-hover:text-secondary-hover transition-colors">{{ $layanan->title }}</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2 max-w-2xl">{{ $layanan->description }}</p>
+            </span>
+            <span class="shrink-0 inline-flex items-center gap-2 font-label-bold text-label-bold text-secondary">
+                <span class="hidden lg:inline">Akses</span>
+                <span class="w-10 h-10 rounded-full border border-outline-variant group-hover:bg-secondary group-hover:text-white group-hover:border-secondary flex items-center justify-center transition-all duration-300">
+                    <span class="material-symbols-outlined text-[20px] group-hover:-rotate-45 transition-transform duration-300">arrow_outward</span>
                 </span>
-            </div>
+            </span>
         </a>
         @empty
-        <p class="md:col-span-3 font-body-md text-body-md text-on-surface-variant">Belum ada layanan yang tersedia.</p>
+        <p class="md:col-span-3 font-body-md text-body-md text-on-surface-variant py-8">Belum ada layanan yang tersedia.</p>
         @endforelse
     </div>
 </section>
 
 <!-- Pengaduan Masyarakat (SP4N-LAPOR!) -->
-<section class="py-10 lg:py-16 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
-    <div class="bg-primary rounded-3xl overflow-hidden relative shadow-float pattern-hero">
-        <div class="absolute -top-24 -right-10 w-72 h-72 bg-secondary/30 rounded-full blur-3xl" aria-hidden="true"></div>
-        <div class="absolute -bottom-24 -left-10 w-72 h-72 bg-primary-tint/40 rounded-full blur-3xl" aria-hidden="true"></div>
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 p-8 md:p-14 lg:p-16 items-center">
+<section class="py-10 lg:py-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
+    <div class="bg-primary rounded-[2.5rem] overflow-hidden relative shadow-float pattern-hero -rotate-[0.4deg]">
+        <div class="ctb-blob-b absolute -top-24 -right-10 w-80 h-80 bg-secondary/30 rounded-full blur-3xl" aria-hidden="true"></div>
+        <div class="ctb-blob-a absolute -bottom-24 -left-10 w-80 h-80 bg-primary-tint/40 rounded-full blur-3xl" aria-hidden="true"></div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 p-8 md:p-14 lg:p-16 items-center rotate-[0.4deg]">
 
             <div class="reveal">
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 ring-1 ring-white/15 mb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 ring-1 ring-white/15 rotate-1 mb-6">
                     <span class="material-symbols-outlined text-secondary-fixed text-[16px]">campaign</span>
                     <span class="font-label-sm text-label-sm text-on-primary">Transparansi &amp; Respons</span>
                 </div>
-                <h2 class="font-display-lg-mobile text-display-lg-mobile lg:text-display-lg text-on-primary mb-4 leading-tight">
-                    Layanan Aspirasi dan Pengaduan Online
-                </h2>
+                <h2 class="font-display-lg-mobile text-display-lg-mobile lg:text-display-lg text-on-primary mb-4 leading-tight">Layanan Aspirasi <span class="text-secondary-fixed italic">dan Pengaduan</span> Online</h2>
                 <p class="font-body-lg text-body-lg text-on-primary/75 mb-8 max-w-xl leading-relaxed">
                     Sampaikan laporan, kritik, dan saran Anda melalui sistem SP4N-LAPOR!. Kami menjamin kerahasiaan identitas pelapor dan menindaklanjuti setiap laporan demi perbaikan pelayanan.
                 </p>
@@ -248,12 +288,9 @@
                         Cek Status Pengaduan
                     </a>
                 </div>
-                <a class="text-on-primary/80 font-label-bold text-label-bold hover:text-secondary-fixed transition-colors underline decoration-secondary-fixed/40 underline-offset-4 mt-4 inline-block" href="{{ route('sp4n') }}">
-                    Pelajari tata cara melapor
-                </a>
             </div>
 
-            <div class="bg-on-primary/5 border border-on-primary/15 rounded-2xl p-8 backdrop-blur-sm reveal" style="--reveal-d:.15s">
+            <div class="bg-white/5 border border-white/15 rounded-3xl p-8 backdrop-blur-sm reveal -rotate-1" style="--reveal-d:.15s">
                 <h3 class="font-headline-md text-headline-md text-on-primary mb-8 flex items-center gap-2">
                     <span class="material-symbols-outlined text-secondary-fixed">monitoring</span>
                     Statistik Pengaduan {{ $siteSettings['stat_tahun'] }}
@@ -271,27 +308,21 @@
                             <span>Laporan Masuk</span>
                             <span class="text-on-primary font-bold tabular-nums">{{ $laporanMasuk }}</span>
                         </div>
-                        <div class="w-full bg-white/10 rounded-full h-2">
-                            <div class="bg-secondary-fixed h-2 rounded-full" style="width: 100%"></div>
-                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2"><div class="bg-secondary-fixed h-2 rounded-full" style="width: 100%"></div></div>
                     </div>
                     <div>
                         <div class="flex justify-between font-label-sm text-label-sm text-on-primary/80 mb-2">
                             <span>Selesai Ditindaklanjuti</span>
                             <span class="text-emerald-300 font-bold tabular-nums">{{ $laporanSelesai }} ({{ $pctSelesai }}%)</span>
                         </div>
-                        <div class="w-full bg-white/10 rounded-full h-2">
-                            <div class="bg-emerald-400 h-2 rounded-full" style="width: {{ $pctSelesai }}%"></div>
-                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2"><div class="bg-emerald-400 h-2 rounded-full" style="width: {{ $pctSelesai }}%"></div></div>
                     </div>
                     <div>
                         <div class="flex justify-between font-label-sm text-label-sm text-on-primary/80 mb-2">
                             <span>Dalam Proses</span>
                             <span class="text-secondary-fixed font-bold tabular-nums">{{ $laporanProses }} ({{ $pctProses }}%)</span>
                         </div>
-                        <div class="w-full bg-white/10 rounded-full h-2">
-                            <div class="bg-secondary-fixed h-2 rounded-full" style="width: {{ $pctProses }}%"></div>
-                        </div>
+                        <div class="w-full bg-white/10 rounded-full h-2"><div class="bg-secondary-fixed h-2 rounded-full" style="width: {{ $pctProses }}%"></div></div>
                     </div>
                 </div>
             </div>
@@ -300,15 +331,14 @@
 </section>
 
 <!-- Kabar Kecamatan (Berita) -->
-<section class="py-10 lg:py-16 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
+<section class="py-10 lg:py-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
     <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 reveal">
         <div>
             <div class="flex items-center gap-3 mb-3">
                 <div class="w-8 h-[2px] bg-secondary"></div>
                 <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest">Informasi</span>
             </div>
-            <h2 class="font-headline-lg text-headline-lg text-primary mb-2">Kabar Kecamatan</h2>
-            <p class="font-body-md text-body-md text-on-surface-variant">Berita dan informasi terbaru seputar kegiatan di Tarakan Barat.</p>
+            <h2 class="font-headline-lg text-headline-lg text-primary">Kabar Kecamatan</h2>
         </div>
         <a class="inline-flex items-center gap-2 font-label-bold text-label-bold text-secondary hover:text-secondary-hover transition-colors group" href="{{ route('news') }}">
             Semua Berita
@@ -316,38 +346,64 @@
         </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        @forelse ($berita as $item)
-        <article class="group rounded-2xl border border-outline-variant/60 bg-on-primary overflow-hidden shadow-card hover:shadow-float hover:-translate-y-1 transition-all duration-300 flex flex-col" style="--reveal-d:{{ ($loop->index % 3) * 0.08 }}s">
-            <a href="{{ route('news.detail', $item->slug) }}" class="flex flex-col flex-grow">
-                <div class="relative h-44 overflow-hidden bg-surface-container">
-                    @if ($img = media_url($item->thumbnail))
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="{{ $img }}" alt="{{ $item->title }}">
+    @php
+        $featured = $berita->shift();
+    @endphp
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+        @if ($featured)
+        <article class="lg:col-span-7 group relative rounded-[2rem] overflow-hidden shadow-card hover:shadow-float transition-all duration-300 reveal" style="--reveal-d:.05s">
+            <a href="{{ route('news.detail', $featured->slug) }}" class="block relative min-h-[420px] lg:min-h-full h-full">
+                <div class="absolute inset-0 bg-surface-container">
+                    @if ($img = media_url($featured->thumbnail))
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="{{ $img }}" alt="{{ $featured->title }}">
                     @else
                         <div class="w-full h-full bg-surface-container-high flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[48px] text-primary-fixed-dim">image</span>
+                            <span class="material-symbols-outlined text-[64px] text-primary-fixed-dim">image</span>
                         </div>
                     @endif
-                    @if ($item->category)
-                        <div class="absolute top-4 left-4 bg-on-primary/90 backdrop-blur px-3 py-1 rounded-full shadow-sm">
-                            <span class="font-label-sm text-label-sm text-primary font-semibold">{{ $item->category }}</span>
-                        </div>
-                    @endif
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/30 to-transparent"></div>
                 </div>
-                <div class="p-6 flex flex-col flex-grow">
-                    <div class="flex items-center gap-2 text-on-surface-variant mb-3">
-                        <span class="material-symbols-outlined text-[16px]">calendar_today</span>
-                        <span class="font-label-sm text-label-sm">{{ $item->created_at->locale('id')->translatedFormat('d F Y') }}</span>
+                @if ($featured->category)
+                    <div class="absolute top-5 left-5 bg-on-primary/90 backdrop-blur px-3 py-1 rounded-full shadow-sm">
+                        <span class="font-label-sm text-label-sm text-primary font-semibold">{{ $featured->category }}</span>
                     </div>
-                    <h3 class="font-headline-md text-headline-md text-primary text-[18px] leading-snug mb-3 group-hover:text-secondary-hover transition-colors line-clamp-2">{{ $item->title }}</h3>
-                    <p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-3 mb-4 flex-grow">{{ $item->excerpt }}</p>
-                    <span class="font-label-bold text-label-bold text-secondary inline-flex items-center gap-1 mt-auto">Baca Selengkapnya <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">chevron_right</span></span>
+                @endif
+                <div class="absolute bottom-0 inset-x-0 p-7 lg:p-9 text-on-primary">
+                    <div class="flex items-center gap-2 mb-3 text-on-primary/80">
+                        <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                        <span class="font-label-sm text-label-sm">{{ $featured->created_at->locale('id')->translatedFormat('d F Y') }}</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-on-primary leading-snug mb-3 lg:text-[26px] line-clamp-2 lg:max-w-xl">{{ $featured->title }}</h3>
+                    <span class="inline-flex items-center gap-2 font-label-bold text-label-bold text-secondary-fixed">Baca Selengkapnya <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span>
                 </div>
             </a>
         </article>
-        @empty
-        <p class="md:col-span-3 font-body-md text-body-md text-on-surface-variant">Belum ada berita yang dipublikasikan.</p>
-        @endforelse
+        @endif
+
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 reveal" style="--reveal-d:.15s">
+            @forelse ($berita as $item)
+            <article class="group flex gap-4 items-stretch rounded-2xl border border-outline-variant/60 bg-on-primary overflow-hidden shadow-card hover:shadow-float hover:-translate-y-0.5 transition-all duration-300">
+                <a href="{{ route('news.detail', $item->slug) }}" class="flex w-full">
+                    <div class="relative w-28 lg:w-32 shrink-0 overflow-hidden bg-surface-container">
+                        @if ($img = media_url($item->thumbnail))
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="{{ $img }}" alt="{{ $item->title }}">
+                        @else
+                            <div class="w-full h-full bg-surface-container-high flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary-fixed-dim">image</span>
+                            </div>
+                        @endif
+                    </div>
+                    <div class="flex flex-col justify-center p-4">
+                        <span class="font-label-sm text-label-sm text-secondary mb-1.5">{{ $item->created_at->locale('id')->translatedFormat('d M Y') }}</span>
+                        <h3 class="font-headline-sm text-headline-sm text-primary leading-snug group-hover:text-secondary-hover transition-colors line-clamp-2">{{ $item->title }}</h3>
+                    </div>
+                </a>
+            </article>
+            @empty
+            <p class="lg:col-span-1 font-body-md text-body-md text-on-surface-variant">Belum ada berita lainnya.</p>
+            @endforelse
+        </div>
     </div>
 </section>
 
