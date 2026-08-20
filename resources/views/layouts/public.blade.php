@@ -35,13 +35,24 @@
 
 <body class="bg-background text-on-background antialiased fade-in">
 
+    {{-- Skip to content --}}
+    <a
+        href="#content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >Langsung ke konten</a>
+
+    {{-- Grain overlay --}}
+    <div class="ctb-grain" aria-hidden="true"></div>
+
     {{-- Navbar --}}
     @include('components.public.navbar')
 
     {{-- Page Content --}}
-    <div class="{{ request()->routeIs('home') ? '' : 'pt-16 lg:pt-[72px]' }}">
-        @yield('content')
-    </div>
+    <main id="content">
+        <div class="{{ request()->routeIs('home') ? '' : 'pt-16 lg:pt-[72px]' }}">
+            @yield('content')
+        </div>
+    </main>
 
     {{-- Footer --}}
     @include('components.public.footer')

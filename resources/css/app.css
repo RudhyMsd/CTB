@@ -8,68 +8,84 @@
 
 @theme {
     /* =========================
-       CTB — Colors
+       CTB — Colors (identitas biru logo + aksen teal)
        ========================= */
 
-    --color-on-primary-container: #86a0cd;
-    --color-surface-tint: #455f88;
-    --color-on-tertiary-fixed-variant: #5f4100;
-    --color-tertiary-fixed-dim: #f8bc4b;
+    --color-primary: #0b2a5b;
+    --color-primary-hover: #123c7d;
     --color-on-primary: #ffffff;
-    --color-surface: #f3f7fc;
-    --color-on-primary-fixed: #001b3c;
-    --color-success-accessible: #38A169;
-    --color-on-primary-fixed-variant: #2d476f;
-    --color-inverse-on-surface: #ebf1ff;
-    --color-tertiary: #2d1d00;
-    --color-on-background: #121c2c;
-    --color-secondary-fixed: #a5eff0;
-    --color-error: #ba1a1a;
-    --color-inverse-primary: #adc7f7;
-    --color-on-tertiary-container: #cb9524;
-    --color-on-secondary-fixed-variant: #004f50;
-    --color-background: #f3f7fc;
-    --color-surface-container: #e5edf9;
-    --color-on-tertiary-fixed: #271900;
-    --color-primary: #00245a;
-    --color-outline-variant: #c4c6cf;
-    --color-surface-container-high: #dbe6f6;
-    --color-indigo-subtle: #E2E8F0;
-    --color-surface-bright: #f8faff;
-    --color-on-secondary-container: #1a6d6e;
-    --color-error-alert: #E53E3E;
-    --color-on-tertiary: #ffffff;
-    --color-surface-variant: #d8e3f7;
-    --color-surface-container-low: #edf2fb;
-    --color-secondary-fixed-dim: #89d3d4;
-    --color-surface-container-lowest: #ffffff;
-    --color-on-surface: #121c2c;
-    --color-on-surface-variant: #43474e;
-    --color-surface-light: #eef4fb;
-    --color-secondary-container: #a2eded;
-    --color-tertiary-fixed: #ffdeaa;
-    --color-primary-container: #1a3a6e;
-    --color-inverse-surface: #273141;
+    --color-primary-container: #dce9ff;
+    --color-on-primary-container: #0b2a5b;
     --color-primary-fixed: #d6e3ff;
-    --color-on-secondary: #ffffff;
-    --color-error-container: #ffdad6;
-    --color-tertiary-container: #493100;
-    --color-on-error-container: #93000a;
-    --color-on-secondary-fixed: #002020;
+    --color-on-primary-fixed: #001b3c;
     --color-primary-fixed-dim: #adc7f7;
-    --color-outline: #74777f;
+    --color-on-primary-fixed-variant: #2d476f;
+    --color-primary-tint: #455f88;
+
+    --color-secondary: #0e7c86;
+    --color-secondary-hover: #0b6570;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #bcefed;
+    --color-on-secondary-container: #004c53;
+    --color-secondary-fixed: #a5efef;
+    --color-on-secondary-fixed: #002020;
+    --color-on-secondary-fixed-variant: #004f50;
+    --color-secondary-fixed-dim: #89d3d4;
+    --color-surface-tint: #455f88;
+
+    --color-tertiary: #2d1d00;
+    --color-on-tertiary: #ffffff;
+    --color-tertiary-container: #493100;
+    --color-on-tertiary-container: #cb9524;
+    --color-tertiary-fixed: #ffdeaa;
+    --color-on-tertiary-fixed: #271900;
+    --color-tertiary-fixed-dim: #f8bc4b;
+    --color-on-tertiary-fixed-variant: #5f4100;
+
+    --color-background: #f5f8fb;
+    --color-on-background: #122033;
+    --color-surface: #f5f8fb;
+    --color-on-surface: #122033;
+    --color-surface-lowest: #ffffff;
+    --color-surface-variant: #d8e3f5;
+    --color-on-surface-variant: #475569;
     --color-surface-dim: #d0daf0;
-    --color-surface-container-highest: #d9e3f9;
+    --color-surface-bright: #f8faff;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #eef3f9;
+    --color-surface-container: #e7eef8;
+    --color-surface-container-high: #dde7f3;
+    --color-surface-container-highest: #d6e2f1;
+    --color-surface-light: #eef4fb;
+
+    --color-outline: #7a8aa0;
+    --color-outline-variant: #cbd8e8;
+    --color-inverse-surface: #273141;
+    --color-inverse-on-surface: #ebf1ff;
+    --color-inverse-primary: #adc7f7;
+
+    --color-error: #ba1a1a;
     --color-on-error: #ffffff;
-    --color-secondary: #0f6e70;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
+    --color-error-alert: #e53e3e;
+    --color-status-success: #38A169;
+    --color-success-accessible: #2f855a;
+    --color-status-error: #dc2626;
+    --color-status-warning: #d97706;
+    --color-sidebar-navy: #0b1f40;
+
+    --color-indigo-subtle: #e2e8f0;
+    --color-border-subtle: #e3ebf4;
 
     /* =========================
-       CTB — Border Radius
+       CTB — Border Radius (kunci: kartu 16px, input 8px, interaktif pill)
        ========================= */
 
     --radius-default: 0.25rem;
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
     --radius-full: 9999px;
 
     /* =========================
@@ -84,6 +100,14 @@
     --spacing-container-max: 1280px;
     --spacing-unit: 4px;
     --spacing-margin-mobile: 16px;
+
+    /* =========================
+       CTB — Shadows (tinted biru)
+       ========================= */
+
+    --shadow-card: 0 1px 2px rgba(11, 42, 91, 0.04), 0 10px 30px -14px rgba(11, 42, 91, 0.16);
+    --shadow-float: 0 8px 30px -6px rgba(11, 42, 91, 0.28);
+    --shadow-tint: 0 2px 12px -2px rgba(14, 124, 134, 0.18);
 
     /* =========================
        CTB — Fonts
@@ -107,11 +131,11 @@
        ========================= */
 
     --text-body-md: 16px;
-    --text-body-md--line-height: 24px;
+    --text-body-md--line-height: 26px;
     --text-body-md--font-weight: 400;
 
     --text-body-lg: 18px;
-    --text-body-lg--line-height: 28px;
+    --text-body-lg--line-height: 30px;
     --text-body-lg--font-weight: 400;
 
     --text-label-bold: 14px;
@@ -119,42 +143,88 @@
     --text-label-bold--letter-spacing: 0.02em;
     --text-label-bold--font-weight: 600;
 
+    --text-label-sm: 12px;
+    --text-label-sm--line-height: 16px;
+    --text-label-sm--font-weight: 600;
+    --text-label-sm--letter-spacing: 0.08em;
+    --text-label-sm--text-transform: uppercase;
+
+    --text-body-sm: 14px;
+    --text-body-sm--line-height: 21px;
+    --text-body-sm--font-weight: 400;
+
     --text-display-lg-mobile: 34px;
     --text-display-lg-mobile--line-height: 40px;
     --text-display-lg-mobile--letter-spacing: -0.02em;
     --text-display-lg-mobile--font-weight: 700;
 
-    --text-headline-md: 24px;
-    --text-headline-md--line-height: 30px;
-    --text-headline-md--font-weight: 600;
-    --text-headline-md--letter-spacing: -0.01em;
-
-    --text-headline-sm: 18px;
-    --text-headline-sm--line-height: 24px;
-    --text-headline-sm--font-weight: 600;
-
-    --text-label-sm: 12px;
-    --text-label-sm--line-height: 16px;
-    --text-label-sm--font-weight: 500;
-
-    --text-body-sm: 14px;
-    --text-body-sm--line-height: 20px;
-    --text-body-sm--font-weight: 400;
+    --text-display-lg: 56px;
+    --text-display-lg--line-height: 60px;
+    --text-display-lg--letter-spacing: -0.035em;
+    --text-display-lg--font-weight: 700;
 
     --text-headline-lg-mobile: 28px;
     --text-headline-lg-mobile--line-height: 34px;
     --text-headline-lg-mobile--letter-spacing: -0.015em;
     --text-headline-lg-mobile--font-weight: 700;
 
-    --text-display-lg: 48px;
-    --text-display-lg--line-height: 56px;
-    --text-display-lg--letter-spacing: -0.03em;
-    --text-display-lg--font-weight: 700;
-
-    --text-headline-lg: 32px;
-    --text-headline-lg--line-height: 38px;
+    --text-headline-lg: 34px;
+    --text-headline-lg--line-height: 40px;
+    --text-headline-lg--letter-spacing: -0.025em;
     --text-headline-lg--font-weight: 700;
-    --text-headline-lg--letter-spacing: -0.02em;
+
+    --text-headline-md: 24px;
+    --text-headline-md--line-height: 30px;
+    --text-headline-md--letter-spacing: -0.015em;
+    --text-headline-md--font-weight: 700;
+
+    --text-headline-sm: 18px;
+    --text-headline-sm--line-height: 24px;
+    --text-headline-sm--font-weight: 600;
+}
+
+/* =========================
+   CTB — Base
+   ========================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================
+   CTB — Grain overlay (fixed, pointer-events-none)
+   ========================= */
+
+.ctb-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+}
+
+/* =========================
+   CTB — Pattern & helpers
+   ========================= */
+
+.pattern-bg {
+    background-image: radial-gradient(rgba(11, 42, 91, 0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.pattern-hero {
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(ellipse at 20% 0%, rgba(14, 124, 134, 0.25), transparent 55%),
+        radial-gradient(ellipse at 90% 110%, rgba(173, 199, 247, 0.14), transparent 50%);
+    background-size: 26px 26px, 100% 100%, 100% 100%;
 }
 
 /* =========================
@@ -167,7 +237,7 @@
 
 .hero-stagger > * {
     opacity: 0;
-    animation: ctb-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ctb-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-stagger > *:nth-child(1) { animation-delay: 0.05s; }
@@ -178,7 +248,7 @@
 
 .reveal {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(28px);
     transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--reveal-d, 0s);
     will-change: opacity, transform;
@@ -224,6 +294,22 @@
 
 [x-cloak] {
     display: none !important;
+}
+
+/* =========================
+   CTB — Teks & ikon bantu
+   ========================= */
+
+.ctb-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ctb-link:hover {
+    background-size: 100% 1px;
 }
 
 /* =========================
