@@ -56,13 +56,6 @@
         {{-- Right: stacked card-deck banner --}}
         <div class="lg:col-span-5 relative self-center flex flex-col items-center mt-12 lg:mt-0">
 
-            <div class="absolute -right-2 md:right-auto md:-right-6 top-44 md:top-20 rotate-3 rounded-2xl bg-secondary-fixed text-on-secondary-fixed shadow-float px-4 py-2.5 z-30">
-                <div class="font-label-bold text-headline-sm leading-none">
-                    {{ number_format((int) ($siteSettings['jumlah_penduduk'] ?? 0), 0, ".", ".") }}
-                </div>
-                <div class="font-label-sm text-on-secondary-fixed/80 mt-0.5">Penduduk</div>
-            </div>
-
             {{-- the deck --}}
             <div class="relative w-[min(88vw,400px)] xl:w-[430px] h-[min(112vw,520px)] xl:h-[560px]">
                 @foreach ($slides as $i => $slide)
