@@ -228,28 +228,6 @@ body {
 }
 
 /* =========================
-   CTB — Cursor glow (desktop only)
-   ========================= */
-
-.ctb-cursor-glow {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 500px;
-    height: 500px;
-    border-radius: 9999px;
-    pointer-events: none;
-    z-index: 40;
-    background: radial-gradient(circle,
-        rgba(14, 124, 134, 0.30) 0%,
-        rgba(45, 71, 111, 0.16) 40%,
-        rgba(173, 199, 247, 0.10) 55%,
-        transparent 72%);
-    mix-blend-mode: screen;
-    will-change: transform;
-}
-
-/* =========================
    CTB — Drifting background blobs
    ========================= */
 
