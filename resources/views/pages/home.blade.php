@@ -77,11 +77,11 @@
             {{-- the deck --}}
             <div class="relative w-[min(88vw,400px)] xl:w-[430px] h-[min(112vw,520px)] xl:h-[560px]">
                 @foreach ($slides as $i => $slide)
-                <div
-                    class="hero-deck-card absolute left-1/2 top-1/2 w-full h-full rounded-3xl overflow-hidden ring-1 ring-white/15 shadow-float will-change-transform lazy-deck"
+<div
+                    class="hero-deck-card absolute left-1/2 top-1/2 w-full h-full rounded-3xl overflow-hidden ring-1 ring-white/15 shadow-float will-change-transform group"
                     data-title="{{ $slide->title }}"
                 >
-                    <div class="w-full h-full bg-cover bg-center" style="background-image: url('{{ media_url($slide->image) }}')"></div>
+                    <div class="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-[1.06]" style="background-image: url('{{ media_url($slide->image) }}')"></div>
                     <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
                 </div>
                 @endforeach
@@ -205,9 +205,9 @@
             <div class="absolute -top-6 -left-6 w-28 h-28 -rotate-6 rounded-3xl bg-secondary-container/70" aria-hidden="true"></div>
             <div class="absolute -bottom-6 -right-5 w-36 h-36 rotate-6 rounded-3xl bg-primary-container/70" aria-hidden="true"></div>
 
-            <div class="relative rotate-[-1.5deg] rounded-2xl overflow-hidden shadow-card ring-1 ring-outline-variant/40 aspect-[4/5]">
+            <div class="relative rotate-[-1.5deg] rounded-2xl overflow-hidden shadow-card ring-1 ring-outline-variant/40 aspect-[4/5] group">
                 @if ($camatPhoto = media_url($siteSettings['camat_photo'] ?? null))
-                    <img class="w-full h-full object-cover object-top" src="{{ $camatPhoto }}" alt="Foto Camat Tarakan Barat">
+                    <img class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]" src="{{ $camatPhoto }}" alt="Foto Camat Tarakan Barat">
                 @else
                     <div class="w-full h-full bg-surface-container-high flex items-center justify-center">
                         <span class="material-symbols-outlined text-[64px] text-primary-fixed-dim">person</span>
