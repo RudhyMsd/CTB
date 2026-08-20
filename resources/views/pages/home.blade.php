@@ -53,11 +53,11 @@
             </div>
         </div>
 
-        {{-- Right: stacked card-deck banner (desktop) --}}
-        <div class="hidden lg:block lg:col-span-5 relative self-center flex flex-col items-center">
+        {{-- Right: stacked card-deck banner --}}
+        <div class="lg:col-span-5 relative self-center flex flex-col items-center mt-12 lg:mt-0">
 
             {{-- floating accents --}}
-            <div class="absolute -left-2 top-6 -rotate-3 rounded-2xl bg-on-primary shadow-float ring-1 ring-outline-variant/40 px-4 py-3 flex items-center gap-3 z-30">
+            <div class="absolute -left-2 md:left-auto md:-left-8 top-2 md:top-6 -rotate-3 rounded-2xl bg-on-primary shadow-float ring-1 ring-outline-variant/40 px-4 py-3 flex items-center gap-3 z-30">
                 <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
                     <span class="material-symbols-outlined text-secondary">location_city</span>
                 </div>
@@ -67,7 +67,7 @@
                 </div>
             </div>
 
-            <div class="absolute -right-2 bottom-16 rotate-3 rounded-2xl bg-secondary-fixed text-on-secondary-fixed shadow-float px-4 py-2.5 z-30">
+            <div class="absolute -right-2 md:right-auto md:-right-6 bottom-40 md:bottom-16 rotate-3 rounded-2xl bg-secondary-fixed text-on-secondary-fixed shadow-float px-4 py-2.5 z-30">
                 <div class="font-label-bold text-headline-sm leading-none">
                     {{ number_format((int) ($siteSettings['jumlah_penduduk'] ?? 0), 0, ".", ".") }}
                 </div>
@@ -75,10 +75,10 @@
             </div>
 
             {{-- the deck --}}
-            <div class="relative w-[400px] xl:w-[430px] h-[520px] xl:h-[560px]">
+            <div class="relative w-[min(88vw,400px)] xl:w-[430px] h-[min(112vw,520px)] xl:h-[560px]">
                 @foreach ($slides as $i => $slide)
                 <div
-                    class="hero-deck-card absolute left-1/2 top-1/2 w-full h-full rounded-3xl overflow-hidden ring-1 ring-white/15 shadow-float will-change-transform"
+                    class="hero-deck-card absolute left-1/2 top-1/2 w-full h-full rounded-3xl overflow-hidden ring-1 ring-white/15 shadow-float will-change-transform lazy-deck"
                     data-title="{{ $slide->title }}"
                 >
                     <div class="w-full h-full bg-cover bg-center" style="background-image: url('{{ media_url($slide->image) }}')"></div>
@@ -116,9 +116,9 @@
         for (var i = 0; i < n; i++) {
             var d = (i - active + n) % n; // 0 = front
             var x = 0, y = 0, r = 0, s = 1, o = 1;
-            if (d === 1) { x = 78;  y = 30; r = 7;  s = 0.92; o = 0.9; }
-            else if (d === 2) { x = -78; y = 30; r = -7; s = 0.92; o = 0.78; }
-            else if (d === 3) { x = 0;   y = 104; r = 0; s = 0.82; o = 0.6; }
+            if (d === 1) { x = 104;  y = 34; r = 9;  s = 0.9;  o = 0.85; }
+            else if (d === 2) { x = -104; y = 34; r = -9; s = 0.9;  o = 0.7; }
+            else if (d === 3) { x = 0;    y = 122; r = 0;  s = 0.8;  o = 0.55; }
             else if (d >= 4) { o = 0; }
             var c = cards[i];
             c.style.transform = 'translate(-50%,-50%) translate(' + x + 'px,' + y + 'px) rotate(' + r + 'deg) scale(' + s + ')';
@@ -131,12 +131,11 @@
         if (titleEl) titleEl.textContent = cards[active].getAttribute('data-title');
     }
 
-    // initial paint without transition
-    for (var i = 0; i < n; i++) cards[i].style.transition = 'none';
+    // initial boot: place cards, then let them ease in
+    cards.forEach(function (c) { c.style.transition = 'none'; });
     layout();
-    setTimeout(function () {
-        for (var i = 0; i < n; i++) cards[i].style.transition = EASE;
-    }, 20);
+    void cards[0].offsetWidth; // force reflow so the none-transition paint settles
+    cards.forEach(function (c) { c.style.transition = EASE; });
 
     function next() { active = (active + 1) % n; layout(); }
 
