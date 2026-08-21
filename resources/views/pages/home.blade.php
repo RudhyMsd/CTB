@@ -16,6 +16,21 @@
 
         {{-- Left: editorial copy, slightly rotated pill --}}
         <div class="lg:col-span-7 flex flex-col justify-center hero-stagger">
+            <div
+                class="mb-10 lg:mb-12 w-max -mt-10 lg:-mt-20"
+                x-data="{ now: new Date() }"
+                x-init="setInterval(() => now = new Date(), 1000)"
+            >
+                <div class="flex items-center gap-2.5 font-display-lg text-3xl lg:text-[40px] font-semibold text-on-primary tabular-nums leading-none">
+                    <span class="material-symbols-outlined text-[26px] lg:text-[32px] text-secondary-fixed">schedule</span>
+                    <span x-text="now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Makassar' })"></span>
+                    <span class="self-end mb-0.5 font-label-sm text-label-sm font-bold text-secondary-fixed tracking-wider">WITA</span>
+                </div>
+                <div class="mt-2.5 font-label-sm text-label-sm text-on-primary/80 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[14px] text-secondary-fixed">calendar_month</span>
+                    <span x-text="new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Makassar' }).format(now)"></span>
+                </div>
+            </div>
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 ring-1 ring-white/20 -rotate-2 mb-7 w-max">
                 <span class="relative flex h-2 w-2">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-fixed opacity-70"></span>
@@ -395,7 +410,7 @@
                 <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest">Transparansi</span>
             </div>
             <h2 class="font-headline-lg text-headline-lg text-primary">Bukti Tindak Lanjut Pengaduan</h2>
-            <p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">Laporan yang telah ditindaklanjuti petugas, lengkap dengan foto sebelum-sesudah dan respon resmi.</p>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">Laporan yang telah ditindaklanjuti petugas, lengkap dengan foto sebelum-sesudah dan respons resmi.</p>
         </div>
         <a class="inline-flex items-center gap-2 rounded-full border border-outline-variant px-5 py-2.5 font-label-bold text-label-bold text-secondary hover:bg-primary/5 transition-colors" href="{{ route('bukti.pengaduan') }}">
             Semua Bukti Pengaduan

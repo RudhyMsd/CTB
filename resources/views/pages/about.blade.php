@@ -37,7 +37,7 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
 @php
 $tugasFungsi = [
-['icon' => 'gavel', 'title' => 'Penyelenggaraan Pemerintahan', 'description' => 'Melaksanakan kewenangan pemerintahan yang dilimpahkan oleh Walikota untuk menangani sebagian urusan otonomi daerah.'],
+['icon' => 'gavel', 'title' => 'Penyelenggaraan Pemerintahan', 'description' => 'Melaksanakan kewenangan pemerintahan yang dilimpahkan oleh Wali Kota untuk menangani sebagian urusan otonomi daerah.'],
 ['icon' => 'security', 'title' => 'Ketentraman & Ketertiban', 'description' => 'Mengoordinasikan upaya penyelenggaraan ketentraman dan ketertiban umum serta penerapan dan penegakan peraturan daerah.'],
 ['icon' => 'engineering', 'title' => 'Pemeliharaan Prasarana', 'description' => 'Mengoordinasikan pemeliharaan prasarana dan sarana pelayanan umum di wilayah kecamatan.'],
 ];

@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'PPID Kecamatan Tarakan Barat - Repositori Dokumen')
+@section('title', 'Repositori Dokumen PPID - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
 @section('content')
 

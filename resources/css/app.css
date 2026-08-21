@@ -384,6 +384,31 @@ body {
 }
 
 /* =========================
+   CTB — Transparent navbar
+   ========================= */
+
+nav.nav-clear {
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
+}
+
+.nav-clear .nav-tint {
+    color: rgb(255 255 255 / 0.85);
+}
+
+.nav-clear .nav-tint:hover {
+    color: #ffffff;
+    background-color: rgb(255 255 255 / 0.12);
+}
+
+.nav-clear .nav-tint.is-active {
+    background-color: rgb(255 255 255 / 0.18);
+    color: #ffffff;
+}
+
+/* =========================
    CTB — Reduced Motion (accessibility)
    ========================= */
 

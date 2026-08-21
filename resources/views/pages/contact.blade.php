@@ -7,7 +7,7 @@
 <x-public.page-hero
     eyebrow="Layanan"
     title="Layanan Pengaduan Masyarakat"
-    subtitle="Sampaikan pengaduan, aspirasi, atau masukan Anda kepada Pemerintah Kecamatan Tarakan Barat. Tim kami akan merespons sesegera mungkin."
+    subtitle="Sampaikan pengaduan, aspirasi, atau masukan Anda kepada Pemerintah Kecamatan Tarakan Barat. Tim kami akan merespons secepatnya."
     icon="campaign"
     crumb="Hubungi Kami"
 />

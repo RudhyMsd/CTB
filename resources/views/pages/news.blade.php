@@ -12,7 +12,7 @@
     crumb="Berita"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16 pb-10 lg:pb-16">
 
 <!-- Filters & Search Toolbar -->
 <form method="GET" action="{{ route('news') }}" class="mt-stack-md flex flex-col md:flex-row justify-between items-start md:items-center gap-stack-md py-stack-sm border-b border-outline-variant/60/50 pb-stack-md">

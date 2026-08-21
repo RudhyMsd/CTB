@@ -49,7 +49,7 @@
 
     {{-- Page Content --}}
     <main id="content">
-        <div class="{{ request()->routeIs('home') ? '' : 'pt-16 lg:pt-[72px]' }}">
+        <div>
             @yield('content')
         </div>
     </main>

@@ -12,7 +12,7 @@
     crumb="Agenda"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16 pb-10 lg:pb-16">
 
 @forelse ($items as $index => $item)
 <article class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] transition-all duration-300 {{ $index > 0 ? 'mt-gutter' : '' }}">

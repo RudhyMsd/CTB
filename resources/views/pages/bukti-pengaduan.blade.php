@@ -7,7 +7,7 @@
 <x-public.page-hero
     eyebrow="Transparansi"
     title="Bukti Tindak Lanjut Pengaduan"
-    subtitle="Kumpulan laporan masyarakat yang telah ditindaklanjuti petugas, lengkap dengan dokumentasi foto sebelum-sesudah dan respon resmi dari pihak kecamatan."
+    subtitle="Kumpulan laporan masyarakat yang telah ditindaklanjuti petugas, lengkap dengan dokumentasi foto sebelum-sesudah dan respons resmi dari pihak kecamatan."
     icon="fact_check"
     crumb="Bukti Pengaduan"
 />

@@ -1,13 +1,13 @@
-<header x-data="{ open: false }" class="fixed top-0 left-0 w-full z-50">
+<header x-data="{ open: false, scrolled: false }" x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24" class="fixed top-0 left-0 w-full z-50">
 
-    <nav class="bg-surface/80 backdrop-blur-xl w-full border-b border-outline-variant/60">
+    <nav class="w-full border-b transition-all duration-300" :class="scrolled ? 'bg-surface/80 backdrop-blur-xl border-outline-variant/60' : 'nav-clear'">
 
         <div class="flex items-center h-16 lg:h-[72px] px-4 lg:px-margin-desktop max-w-container-max mx-auto">
 
             {{-- Logo --}}
             <a
                 href="{{ route('home') }}"
-                class="font-display-lg text-lg lg:text-headline-md font-bold text-primary flex items-center gap-2 min-w-0"
+                class="font-display-lg text-lg lg:text-headline-md font-bold text-primary nav-tint flex items-center gap-2 min-w-0"
             >
                 @if ($logoUrl = media_url($siteSettings['logo'] ?? null))
                     <img
@@ -35,7 +35,7 @@
 
                 <a
                     href="{{ route('home') }}"
-                    class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors {{ request()->routeIs('home') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5' }}"
+                    class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors {{ request()->routeIs('home') ? 'bg-primary-container text-primary nav-tint is-active' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5 nav-tint' }}"
                 >
                     Beranda
                 </a>
@@ -43,7 +43,7 @@
                 <div class="relative" x-data="{ profilOpen: false }" @mouseenter="profilOpen = true" @mouseleave="profilOpen = false">
                     <button
                         type="button"
-                        class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors flex items-center gap-1 {{ request()->routeIs('about','visiMisi','struktur.organisasi','kelurahan') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5' }}"
+                        class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors flex items-center gap-1 {{ request()->routeIs('about','visiMisi','struktur.organisasi','kelurahan') ? 'bg-primary-container text-primary nav-tint is-active' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5 nav-tint' }}"
                         :aria-expanded="profilOpen.toString()"
                     >
                         Profil
@@ -62,7 +62,7 @@
                 <div class="relative" x-data="{ layananOpen: false }" @mouseenter="layananOpen = true" @mouseleave="layananOpen = false">
                     <button
                         type="button"
-                        class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors flex items-center gap-1 {{ request()->routeIs('services','service.detail','formulir') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5' }}"
+                        class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors flex items-center gap-1 {{ request()->routeIs('services','service.detail','formulir') ? 'bg-primary-container text-primary nav-tint is-active' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5 nav-tint' }}"
                         :aria-expanded="layananOpen.toString()"
                     >
                         Layanan
@@ -79,7 +79,7 @@
                 <div class="relative" x-data="{ infoOpen: false }" @mouseenter="infoOpen = true" @mouseleave="infoOpen = false">
                     <button
                         type="button"
-                        class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors flex items-center gap-1 {{ request()->routeIs('news','news.detail','agenda','galeri') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5' }}"
+                        class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors flex items-center gap-1 {{ request()->routeIs('news','news.detail','agenda','galeri') ? 'bg-primary-container text-primary nav-tint is-active' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5 nav-tint' }}"
                         :aria-expanded="infoOpen.toString()"
                     >
                         Informasi
@@ -102,7 +102,7 @@
                 <div class="relative" x-data="{ ppidOpen: false }" @mouseenter="ppidOpen = true" @mouseleave="ppidOpen = false">
                     <button
                         type="button"
-                        class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors flex items-center gap-1 {{ request()->routeIs('ppid','ppid.documents','ppid.profil','ppid.permohonan','ppid.status') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5' }}"
+                        class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors flex items-center gap-1 {{ request()->routeIs('ppid','ppid.documents','ppid.profil','ppid.permohonan','ppid.status') ? 'bg-primary-container text-primary nav-tint is-active' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5 nav-tint' }}"
                         :aria-expanded="ppidOpen.toString()"
                     >
                         PPID
@@ -121,9 +121,9 @@
 
                 <a
                     href="{{ route('contact') }}"
-                    class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors {{ request()->routeIs('contact') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5' }}"
+                    class="px-3 py-2 rounded-full font-label-bold text-label-bold transition-colors {{ request()->routeIs('contact') ? 'bg-primary-container text-primary nav-tint is-active' : 'text-on-surface-variant hover:text-primary hover:bg-primary/5 nav-tint' }}"
                 >
-                    Hubungi
+                    Hubungi Kami
                 </a>
 
                 <a
@@ -151,7 +151,7 @@
                 <button
                     type="button"
                     @click="open = !open"
-                    class="lg:hidden flex items-center justify-center w-10 h-10 rounded-full text-primary hover:bg-primary/10 transition-colors"
+                    class="lg:hidden flex items-center justify-center w-10 h-10 rounded-full text-primary nav-tint transition-colors"
                     aria-label="Buka menu"
                     :aria-expanded="open.toString()"
                 >

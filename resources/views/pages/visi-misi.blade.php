@@ -9,7 +9,7 @@
     title="Visi &amp; Misi"
     subtitle="Arah dan komitmen pelayanan yang menjadi pedoman bagi seluruh jajaran."
     icon="flag"
-    crumb="Visi &amp; Misi"
+    crumb="Visi & Misi"
 />
 
 <div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">

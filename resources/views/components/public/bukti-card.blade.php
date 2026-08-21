@@ -47,7 +47,7 @@
         <div class="mt-auto">
             <div class="flex items-center gap-1.5 mb-2">
                 <span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
-                <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest">Respon Petugas</span>
+                <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest">Respons Petugas</span>
                 <span class="font-label-sm text-label-sm text-on-surface-variant">· {{ $item->updated_at->locale('id')->translatedFormat('d F Y') }}</span>
             </div>
             <p class="rounded-xl bg-emerald-50 border border-emerald-100 px-4 py-3 font-body-md text-body-md text-sm leading-relaxed text-emerald-900 line-clamp-3">
