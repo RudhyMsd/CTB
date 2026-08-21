@@ -55,7 +55,12 @@
 
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-stack-lg items-start">
 <!-- Contact Form -->
-<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-8">
+<div class="lg:col-span-7">
+<h2 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">edit_note</span>
+Formulir Pengaduan Masyarakat
+</h2>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-8">
 <form method="POST" action="{{ route('contact.store') }}" enctype="multipart/form-data" class="space-y-stack-lg">
 @csrf
 <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
