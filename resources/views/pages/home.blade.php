@@ -125,24 +125,6 @@
 })();
 </script>
 
-<!-- Marquee ticker -->
-<div class="relative max-w-container-max mx-auto px-4 lg:px-margin-desktop reveal">
-    <div class="ctb-marquee -mt-1 overflow-hidden rounded-2xl bg-primary text-on-primary shadow-card">
-        <div class="ctb-marquee-track flex whitespace-nowrap py-4 w-max">
-            @php $keywords = ['Pelayanan Publik', 'SP4N-LAPOR!', 'PPID', ($siteSettings['site_name'] ?? 'Pemerintah Kota Tarakan'), 'Aduan Masyarakat', 'Transparansi', '5 Kelurahan', 'Bersama untuk Rakyat']; @endphp
-            @for ($rep = 0; $rep < 2; $rep++)
-            <div class="flex items-center shrink-0">
-                @foreach ($keywords as $k)
-                    <span class="inline-flex items-center gap-2 mx-6 font-display-lg text-headline-md">
-                        <span class="text-secondary-fixed">✦</span>{{ $k }}
-                    </span>
-                @endforeach
-            </div>
-            @endfor
-        </div>
-    </div>
-</div>
-
 <!-- Statistik band -->
 <section class="relative z-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto my-14 lg:my-20">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6 lg:gap-x-10">
