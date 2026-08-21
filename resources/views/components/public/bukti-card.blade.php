@@ -42,15 +42,17 @@
             </span>
         </div>
 
-        <h3 class="font-headline-md text-headline-md text-primary text-[18px] leading-snug mb-2 line-clamp-2">{{ $item->subject }}</h3>
+        <h3 class="font-headline-md text-headline-md text-primary text-[18px] leading-snug mb-3 line-clamp-2">{{ $item->subject }}</h3>
 
-        <p class="font-body-md text-body-md text-on-surface-variant text-sm leading-relaxed line-clamp-3 mb-4 flex-grow">
-            {{ $item->balasan }}
-        </p>
-
-        <div class="flex items-center gap-2 text-on-surface-variant mt-auto pt-3 border-t border-outline-variant/50">
-            <span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
-            <span class="font-label-sm text-label-sm">Respon petugas · {{ $item->updated_at->locale('id')->translatedFormat('d F Y') }}</span>
+        <div class="mt-auto">
+            <div class="flex items-center gap-1.5 mb-2">
+                <span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+                <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest">Respon Petugas</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">· {{ $item->updated_at->locale('id')->translatedFormat('d F Y') }}</span>
+            </div>
+            <p class="rounded-xl bg-emerald-50 border border-emerald-100 px-4 py-3 font-body-md text-body-md text-sm leading-relaxed text-emerald-900 line-clamp-3">
+                {{ $item->balasan }}
+            </p>
         </div>
     </div>
 </article>
