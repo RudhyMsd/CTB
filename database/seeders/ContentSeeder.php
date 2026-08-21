@@ -53,7 +53,7 @@ class ContentSeeder extends Seeder
             'stat_laporan_masuk' => '128',
             'stat_laporan_selesai' => '115',
             'stat_laporan_proses' => '13',
-            'stat_tahun' => '2024',
+            'stat_tahun' => '2025',
             'jam_operasional' => 'Senin - Jumat, 08:00 - 15:00 WITA',
             'about_hero_image' => 'uploads/settings/about-hero.png',
             'about_office_image' => 'uploads/settings/about-office.png',
