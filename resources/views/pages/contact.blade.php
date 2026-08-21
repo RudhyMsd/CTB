@@ -12,7 +12,7 @@
     crumb="Hubungi Kami"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-16 lg:pt-24">
 
 @if ($kode = session('kode'))
 <div class="mb-stack-lg rounded-2xl border border-status-success/30 bg-status-success/5 overflow-hidden">
