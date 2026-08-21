@@ -317,64 +317,38 @@
         </a>
     </div>
 
-    @php
-        $featured = $berita->shift();
-    @endphp
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
-        @if ($featured)
-        <article class="lg:col-span-7 group relative rounded-[2rem] overflow-hidden shadow-card hover:shadow-float transition-all duration-300 reveal" style="--reveal-d:.05s">
-            <a href="{{ route('news.detail', $featured->slug) }}" class="block relative min-h-[420px] lg:min-h-full h-full">
-                <div class="absolute inset-0 bg-surface-container">
-                    @if ($img = media_url($featured->thumbnail))
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="{{ $img }}" alt="{{ $featured->title }}">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+        @forelse ($berita as $item)
+        <article class="group rounded-2xl border border-outline-variant/60 bg-on-primary overflow-hidden shadow-card hover:shadow-float hover:-translate-y-1 transition-all duration-300 flex flex-col" style="--reveal-d:{{ ($loop->index % 3) * 0.08 }}s">
+            <a href="{{ route('news.detail', $item->slug) }}" class="flex flex-col flex-grow">
+                <div class="relative h-48 overflow-hidden bg-surface-container">
+                    @if ($img = media_url($item->thumbnail))
+                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="{{ $img }}" alt="{{ $item->title }}">
                     @else
                         <div class="w-full h-full bg-surface-container-high flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[64px] text-primary-fixed-dim">image</span>
+                            <span class="material-symbols-outlined text-[48px] text-primary-fixed-dim">image</span>
                         </div>
                     @endif
-                    <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/30 to-transparent"></div>
+                    @if ($item->category)
+                        <div class="absolute top-4 left-4 bg-on-primary/90 backdrop-blur px-3 py-1 rounded-full shadow-sm">
+                            <span class="font-label-sm text-label-sm text-primary font-semibold">{{ $item->category }}</span>
+                        </div>
+                    @endif
                 </div>
-                @if ($featured->category)
-                    <div class="absolute top-5 left-5 bg-on-primary/90 backdrop-blur px-3 py-1 rounded-full shadow-sm">
-                        <span class="font-label-sm text-label-sm text-primary font-semibold">{{ $featured->category }}</span>
-                    </div>
-                @endif
-                <div class="absolute bottom-0 inset-x-0 p-7 lg:p-9 text-on-primary">
-                    <div class="flex items-center gap-2 mb-3 text-on-primary/80">
+                <div class="p-6 flex flex-col flex-grow">
+                    <div class="flex items-center gap-2 text-on-surface-variant mb-3">
                         <span class="material-symbols-outlined text-[16px]">calendar_today</span>
-                        <span class="font-label-sm text-label-sm">{{ $featured->created_at->locale('id')->translatedFormat('d F Y') }}</span>
+                        <span class="font-label-sm text-label-sm">{{ $item->created_at->locale('id')->translatedFormat('d F Y') }}</span>
                     </div>
-                    <h3 class="font-headline-md text-headline-md text-on-primary leading-snug mb-3 lg:text-[26px] line-clamp-2 lg:max-w-xl">{{ $featured->title }}</h3>
-                    <span class="inline-flex items-center gap-2 font-label-bold text-label-bold text-secondary-fixed">Baca Selengkapnya <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span></span>
+                    <h3 class="font-headline-md text-headline-md text-primary text-[18px] leading-snug mb-3 group-hover:text-secondary-hover transition-colors line-clamp-2">{{ $item->title }}</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-3 mb-4 flex-grow">{{ $item->excerpt }}</p>
+                    <span class="font-label-bold text-label-bold text-secondary inline-flex items-center gap-1 mt-auto">Baca Selengkapnya <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">chevron_right</span></span>
                 </div>
             </a>
         </article>
-        @endif
-
-        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 reveal" style="--reveal-d:.15s">
-            @forelse ($berita as $item)
-            <article class="group flex gap-4 items-stretch rounded-2xl border border-outline-variant/60 bg-on-primary overflow-hidden shadow-card hover:shadow-float hover:-translate-y-0.5 transition-all duration-300">
-                <a href="{{ route('news.detail', $item->slug) }}" class="flex w-full">
-                    <div class="relative w-28 lg:w-32 shrink-0 overflow-hidden bg-surface-container">
-                        @if ($img = media_url($item->thumbnail))
-                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="{{ $img }}" alt="{{ $item->title }}">
-                        @else
-                            <div class="w-full h-full bg-surface-container-high flex items-center justify-center">
-                                <span class="material-symbols-outlined text-primary-fixed-dim">image</span>
-                            </div>
-                        @endif
-                    </div>
-                    <div class="flex flex-col justify-center p-4">
-                        <span class="font-label-sm text-label-sm text-secondary mb-1.5">{{ $item->created_at->locale('id')->translatedFormat('d M Y') }}</span>
-                        <h3 class="font-headline-sm text-headline-sm text-primary leading-snug group-hover:text-secondary-hover transition-colors line-clamp-2">{{ $item->title }}</h3>
-                    </div>
-                </a>
-            </article>
-            @empty
-            <p class="lg:col-span-1 font-body-md text-body-md text-on-surface-variant">Belum ada berita lainnya.</p>
-            @endforelse
-        </div>
+        @empty
+        <p class="md:col-span-3 font-body-md text-body-md text-on-surface-variant">Belum ada berita yang dipublikasikan.</p>
+        @endforelse
     </div>
 </section>
 
