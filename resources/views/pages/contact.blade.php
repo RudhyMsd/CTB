@@ -102,36 +102,37 @@
 </div>
 
 <!-- Contact Info -->
-<div class="lg:col-span-5 bg-primary-container text-on-primary rounded-2xl p-8 relative overflow-hidden">
-<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 20px 20px;"></div>
+<div class="lg:col-span-5 bg-primary pattern-hero text-on-primary rounded-[2rem] p-8 relative overflow-hidden shadow-float lg:-rotate-1">
+<div class="ctb-blob-b absolute -top-20 -right-10 w-64 h-64 bg-secondary/25 rounded-full blur-3xl" aria-hidden="true"></div>
+<div class="ctb-blob-a absolute -bottom-20 -left-10 w-64 h-64 bg-primary-tint/40 rounded-full blur-3xl" aria-hidden="true"></div>
 <div class="relative z-10 flex flex-col">
 <h3 class="font-headline-md text-headline-md font-bold mb-6">Informasi Kontak</h3>
 <div class="space-y-5">
 <div class="flex items-start gap-3">
 <span class="material-symbols-outlined text-secondary-fixed mt-0.5">location_on</span>
 <div>
-<p class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Alamat</p>
+<p class="font-label-sm text-label-sm text-on-primary/70 uppercase tracking-wider">Alamat</p>
 <p class="font-body-md text-body-md">{{ $siteSettings['address'] ?? 'Alamat resmi Kecamatan Tarakan Barat.' }}</p>
 </div>
 </div>
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-secondary-fixed">phone</span>
 <div>
-<p class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Telepon</p>
+<p class="font-label-sm text-label-sm text-on-primary/70 uppercase tracking-wider">Telepon</p>
 <p class="font-body-md text-body-md">{{ $siteSettings['phone'] ?? 'Nomor telepon resmi.' }}</p>
 </div>
 </div>
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-secondary-fixed">mail</span>
 <div>
-<p class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Email</p>
+<p class="font-label-sm text-label-sm text-on-primary/70 uppercase tracking-wider">Email</p>
 <p class="font-body-md text-body-md">{{ $siteSettings['email'] ?? 'Email resmi.' }}</p>
 </div>
 </div>
 <div class="flex items-center gap-3">
 <span class="material-symbols-outlined text-secondary-fixed">schedule</span>
 <div>
-<p class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Jam Operasional</p>
+<p class="font-label-sm text-label-sm text-on-primary/70 uppercase tracking-wider">Jam Operasional</p>
 <p class="font-body-md text-body-md">{{ $siteSettings['jam_operasional'] ?? 'Senin - Jumat, 08:00 - 15:00 WITA' }}</p>
 </div>
 </div>
