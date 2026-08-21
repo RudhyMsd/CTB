@@ -12,7 +12,7 @@
     crumb="Tentang Kami"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 <section class="col-span-4 md:col-span-12 mb-stack-lg grid grid-cols-1 md:grid-cols-12 gap-gutter">
 <div class="md:col-span-7 flex flex-col justify-center">
 <h2 class="font-headline-lg text-headline-lg text-primary mb-6">Tentang Tarakan Barat</h2>

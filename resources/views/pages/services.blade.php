@@ -12,7 +12,7 @@
     crumb="Layanan"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop pb-stack-lg">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16 pb-stack-lg">
 <!-- Search and Filter Bar -->
 <form method="GET" action="{{ route('services') }}" class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 mb-stack-lg flex flex-col md:flex-row gap-4 items-center justify-between">
 <div class="relative w-full md:w-1/2">

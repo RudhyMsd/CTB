@@ -12,7 +12,7 @@
     crumb="Detail Layanan"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 <!-- 2-Column Grid -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
 <!-- Left Column: Detailed Information (8 cols) -->

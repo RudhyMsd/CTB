@@ -12,7 +12,7 @@
     crumb="Dokumen Publik"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 <!-- Search and Filter Controls -->
 <form method="GET" action="{{ route('ppid.documents') }}" class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 mb-stack-md shadow-sm transition-shadow hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)]">
 <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">

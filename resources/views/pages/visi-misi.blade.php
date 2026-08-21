@@ -12,7 +12,7 @@
     crumb="Visi &amp; Misi"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 
 <section class="col-span-4 md:col-span-12 mb-stack-lg">
 <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">

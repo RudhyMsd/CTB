@@ -12,7 +12,7 @@
     crumb="Download Formulir"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 
 @if ($formulirs->isEmpty())
 <div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-12 text-center text-on-surface-variant">

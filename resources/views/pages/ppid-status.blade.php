@@ -21,7 +21,7 @@ $statusInfo = [
     crumb="Cek Status"
 />
 
-<section class="max-w-container-max mx-auto px-margin-desktop py-stack-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<section class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16 pb-stack-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter">
 <div class="lg:col-span-2">
 <div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 md:p-10">
 

@@ -11,7 +11,7 @@
     crumb="Detail Berita"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 
 <article class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl overflow-hidden">
 <!-- Header -->

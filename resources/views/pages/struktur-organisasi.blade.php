@@ -12,7 +12,7 @@
     crumb="Struktur Organisasi"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 
 <section class="col-span-4 md:col-span-12 mb-stack-lg">
 <div class="max-w-5xl mx-auto rounded-xl overflow-hidden border border-outline-variant/60 border-t-[3px] border-t-secondary shadow-sm bg-surface-container-lowest">

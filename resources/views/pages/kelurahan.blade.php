@@ -12,7 +12,7 @@
     crumb="Daftar Kelurahan"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 
 <section class="col-span-4 md:col-span-12 mb-stack-lg">
 @forelse ($kelurahan as $kel)

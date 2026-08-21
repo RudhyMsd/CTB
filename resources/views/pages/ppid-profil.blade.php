@@ -12,7 +12,7 @@
     crumb="Profil PPID"
 />
 
-<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 
 <section class="mb-stack-lg">
 <div class="flex flex-col items-center">
