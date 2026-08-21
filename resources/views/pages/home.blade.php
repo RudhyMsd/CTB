@@ -5,7 +5,7 @@
 @section('content')
 
 <!-- Hero Carousel -->
-<section id="heroCarousel" class="relative w-full overflow-hidden bg-primary text-on-primary pattern-hero min-h-[680px] lg:min-h-[100svh] flex items-center rounded-b-[2.5rem] lg:rounded-b-[4rem]">
+<section id="heroCarousel" class="relative w-full overflow-hidden bg-primary text-on-primary pattern-hero min-h-[560px] lg:min-h-[100svh] flex items-center rounded-b-[2.5rem] lg:rounded-b-[4rem]">
 
     {{-- Animated background blobs (moving) --}}
     <div class="ctb-blob-a absolute -top-24 -left-20 w-[34rem] h-[34rem] rounded-full bg-primary-tint/45 blur-3xl" aria-hidden="true"></div>
@@ -54,7 +54,7 @@
         </div>
 
         {{-- Right: stacked card-deck banner --}}
-        <div class="lg:col-span-5 relative self-center flex flex-col items-center mt-12 lg:mt-0">
+        <div class="hidden md:flex lg:col-span-5 relative self-center items-center lg:mt-0">
 
             {{-- the deck --}}
             <div class="relative w-[min(88vw,400px)] xl:w-[430px] h-[min(112vw,520px)] xl:h-[560px]">
