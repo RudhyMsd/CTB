@@ -11,7 +11,6 @@ use App\Models\Kelurahan;
 use App\Models\Layanan;
 use App\Models\PermohonanInfo;
 use App\Models\PesanMasuk;
-use App\Models\Setting;
 use App\Models\SlideBanner;
 use App\Models\Pejabat;
 use App\Support\ActivityLogger;
@@ -32,8 +31,7 @@ class PageController extends Controller
 
     private function grafikPengaduan(): array
     {
-        $settings = Setting::allAsArray();
-        $tahun = (int) ($settings['stat_tahun'] ?? '') ?: now()->year;
+        $tahun = now()->subYear()->year;
 
         $masuk = array_fill(0, 12, 0);
         PesanMasuk::query()
