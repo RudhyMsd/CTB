@@ -244,7 +244,9 @@ class PageController extends Controller
 
     public function contact()
     {
-        return view('pages.contact');
+        $bukti = $this->buktiQuery()->take(3)->get();
+
+        return view('pages.contact', compact('bukti'));
     }
 
     public function contactStore(Request $request)

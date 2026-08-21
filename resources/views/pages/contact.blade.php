@@ -55,12 +55,11 @@
 
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-stack-lg items-start">
 <!-- Contact Form -->
-<div class="lg:col-span-7">
-<h2 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<h2 class="lg:col-span-12 font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
 <span class="material-symbols-outlined text-secondary">edit_note</span>
 Formulir Pengaduan Masyarakat
 </h2>
-<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-8">
+<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-8">
 <form method="POST" action="{{ route('contact.store') }}" enctype="multipart/form-data" class="space-y-stack-lg">
 @csrf
 <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
@@ -150,4 +149,38 @@ Formulir Pengaduan Masyarakat
 </div>
 </div>
 </div>
+</div>
+
+<!-- Bukti Tindak Lanjut Pengaduan -->
+<section class="py-10 lg:py-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
+    <div class="flex flex-col items-center text-center mb-10 gap-4 reveal">
+        <div>
+            <div class="flex items-center justify-center gap-3 mb-3">
+                <div class="w-8 h-[2px] bg-secondary"></div>
+                <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest">Transparansi</span>
+                <div class="w-8 h-[2px] bg-secondary"></div>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg text-primary">Bukti Tindak Lanjut Pengaduan</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl mx-auto">Laporan yang telah ditindaklanjuti petugas, lengkap dengan foto sebelum-sesudah dan respons resmi.</p>
+        </div>
+        <a class="inline-flex items-center gap-2 rounded-full border border-outline-variant px-5 py-2.5 font-label-bold text-label-bold text-secondary hover:bg-primary/5 transition-colors" href="{{ route('bukti.pengaduan') }}">
+            Semua Bukti Pengaduan
+            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </a>
+    </div>
+
+    @if ($bukti->isEmpty())
+    <div class="rounded-2xl border border-dashed border-outline-variant bg-surface-container-low/60 p-12 text-center reveal">
+        <span class="material-symbols-outlined text-[56px] text-primary-fixed-dim inline-block mb-3">fact_check</span>
+        <p class="font-body-md text-body-md text-on-surface-variant">Belum ada bukti tindak lanjut yang dipublikasikan.</p>
+    </div>
+    @else
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+        @foreach ($bukti as $item)
+            <x-public.bukti-card :item="$item" />
+        @endforeach
+    </div>
+    @endif
+</section>
+
 @endsection
