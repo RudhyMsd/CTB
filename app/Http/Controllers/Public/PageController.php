@@ -23,8 +23,25 @@ class PageController extends Controller
         $slides = SlideBanner::where('is_active', true)->orderBy('order')->get();
         $services = Layanan::where('status', 'active')->latest()->take(4)->get();
         $berita = Berita::published()->latest()->take(3)->get();
+        $bukti = $this->buktiQuery()->take(3)->get();
 
-        return view('pages.home', compact('slides', 'services', 'berita'));
+        return view('pages.home', compact('slides', 'services', 'berita', 'bukti'));
+    }
+
+    private function buktiQuery()
+    {
+        return PesanMasuk::whereIn('status', ['selesai', 'diproses'])
+            ->where(function ($q) {
+                $q->whereNotNull('balasan')->orWhereNotNull('balasan_foto');
+            })
+            ->latest();
+    }
+
+    public function buktiPengaduan()
+    {
+        $bukti = $this->buktiQuery()->paginate(9);
+
+        return view('pages.bukti-pengaduan', compact('bukti'));
     }
 
     public function news(Request $request)

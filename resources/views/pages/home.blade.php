@@ -352,4 +352,35 @@
     </div>
 </section>
 
+<!-- Bukti Tindak Lanjut Pengaduan -->
+<section class="py-10 lg:py-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 reveal">
+        <div>
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-[2px] bg-secondary"></div>
+                <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest">Transparansi</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg text-primary">Bukti Tindak Lanjut Pengaduan</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">Laporan yang telah ditindaklanjuti petugas, lengkap dengan foto sebelum-sesudah dan respon resmi.</p>
+        </div>
+        <a class="inline-flex items-center gap-2 rounded-full border border-outline-variant px-5 py-2.5 font-label-bold text-label-bold text-secondary hover:bg-primary/5 transition-colors" href="{{ route('bukti.pengaduan') }}">
+            Semua Bukti Pengaduan
+            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </a>
+    </div>
+
+    @if ($bukti->isEmpty())
+    <div class="rounded-2xl border border-dashed border-outline-variant bg-surface-container-low/60 p-12 text-center reveal">
+        <span class="material-symbols-outlined text-[56px] text-primary-fixed-dim inline-block mb-3">fact_check</span>
+        <p class="font-body-md text-body-md text-on-surface-variant">Belum ada bukti tindak lanjut yang dipublikasikan.</p>
+    </div>
+    @else
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+        @foreach ($bukti as $item)
+            <x-public.bukti-card :item="$item" />
+        @endforeach
+    </div>
+    @endif
+</section>
+
 @endsection
