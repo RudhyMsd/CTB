@@ -11,6 +11,7 @@ use App\Models\Kelurahan;
 use App\Models\Layanan;
 use App\Models\PermohonanInfo;
 use App\Models\PesanMasuk;
+use App\Models\Setting;
 use App\Models\SlideBanner;
 use App\Models\Pejabat;
 use App\Support\ActivityLogger;
@@ -24,8 +25,38 @@ class PageController extends Controller
         $services = Layanan::where('status', 'active')->latest()->take(4)->get();
         $berita = Berita::published()->latest()->take(3)->get();
         $bukti = $this->buktiQuery()->take(3)->get();
+        $grafikPengaduan = $this->grafikPengaduan();
 
-        return view('pages.home', compact('slides', 'services', 'berita', 'bukti'));
+        return view('pages.home', compact('slides', 'services', 'berita', 'bukti', 'grafikPengaduan'));
+    }
+
+    private function grafikPengaduan(): array
+    {
+        $settings = Setting::allAsArray();
+        $tahun = (int) ($settings['stat_tahun'] ?? '') ?: now()->year;
+
+        $masuk = array_fill(0, 12, 0);
+        PesanMasuk::query()
+            ->whereYear('created_at', $tahun)
+            ->selectRaw('MONTH(created_at) as bulan, COUNT(*) as jumlah')
+            ->groupBy('bulan')
+            ->get()
+            ->each(function ($row) use (&$masuk) {
+                $masuk[$row->bulan - 1] = (int) $row->jumlah;
+            });
+
+        $selesai = array_fill(0, 12, 0);
+        PesanMasuk::query()
+            ->where('status', 'selesai')
+            ->whereYear('updated_at', $tahun)
+            ->selectRaw('MONTH(updated_at) as bulan, COUNT(*) as jumlah')
+            ->groupBy('bulan')
+            ->get()
+            ->each(function ($row) use (&$selesai) {
+                $selesai[$row->bulan - 1] = (int) $row->jumlah;
+            });
+
+        return ['tahun' => $tahun, 'masuk' => $masuk, 'selesai' => $selesai];
     }
 
     private function buktiQuery()

@@ -262,40 +262,74 @@
             </div>
 
             <div class="bg-white/5 border border-white/15 rounded-3xl p-8 backdrop-blur-sm reveal -rotate-1" style="--reveal-d:.15s">
-                <h3 class="font-headline-md text-headline-md text-on-primary mb-8 flex items-center gap-2">
+                <h3 class="font-headline-md text-headline-md text-on-primary mb-5 flex items-center gap-2">
                     <span class="material-symbols-outlined text-secondary-fixed">monitoring</span>
-                    Statistik Pengaduan {{ $siteSettings['stat_tahun'] }}
+                    Statistik Pengaduan {{ $grafikPengaduan['tahun'] }}
                 </h3>
+
                 @php
-                $laporanMasuk = (int) ($siteSettings['stat_laporan_masuk'] ?? 0);
-                $laporanSelesai = (int) ($siteSettings['stat_laporan_selesai'] ?? 0);
-                $laporanProses = (int) ($siteSettings['stat_laporan_proses'] ?? 0);
-                $pctSelesai = $laporanMasuk > 0 ? round($laporanSelesai / $laporanMasuk * 100) : 0;
-                $pctProses = $laporanMasuk > 0 ? (100 - $pctSelesai) : 0;
+                $w = 340; $h = 210; $padL = 30; $padR = 12; $padT = 16; $padB = 34;
+                $maxY = max(4, max(max($grafikPengaduan['masuk']), max($grafikPengaduan['selesai'])));
+                $maxY = (int) ceil($maxY / 4) * 4;
+                $stepX = ($w - $padL - $padR) / 11;
+                $cx = fn ($i) => $padL + $i * $stepX;
+                $cy = fn ($v) => $padT + (1 - $v / $maxY) * ($h - $padT - $padB);
+                $pointsOf = fn (array $vals) => implode(' ', array_map(fn ($v, $i) => round($cx($i), 1) . ',' . round($cy($v), 1), $vals, array_keys($vals)));
+                $ptsMasuk = $pointsOf($grafikPengaduan['masuk']);
+                $ptsSelesai = $pointsOf($grafikPengaduan['selesai']);
+                $areaMasuk = $padL . ',' . round($cy(0)) . ' ' . $ptsMasuk . ' ' . round($cx(11)) . ',' . round($cy(0));
+                $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+                $gridVals = [$maxY, $maxY * 3 / 4, $maxY / 2, $maxY / 4, 0];
+                $totalMasuk = array_sum($grafikPengaduan['masuk']);
+                $totalSelesai = array_sum($grafikPengaduan['selesai']);
                 @endphp
-                <div class="space-y-7">
-                    <div>
-                        <div class="flex justify-between font-label-sm text-label-sm text-on-primary/80 mb-2">
-                            <span>Laporan Masuk</span>
-                            <span class="text-on-primary font-bold tabular-nums">{{ $laporanMasuk }}</span>
-                        </div>
-                        <div class="w-full bg-white/10 rounded-full h-2"><div class="bg-secondary-fixed h-2 rounded-full" style="width: 100%"></div></div>
-                    </div>
-                    <div>
-                        <div class="flex justify-between font-label-sm text-label-sm text-on-primary/80 mb-2">
-                            <span>Selesai Ditindaklanjuti</span>
-                            <span class="text-emerald-300 font-bold tabular-nums">{{ $laporanSelesai }} ({{ $pctSelesai }}%)</span>
-                        </div>
-                        <div class="w-full bg-white/10 rounded-full h-2"><div class="bg-emerald-400 h-2 rounded-full" style="width: {{ $pctSelesai }}%"></div></div>
-                    </div>
-                    <div>
-                        <div class="flex justify-between font-label-sm text-label-sm text-on-primary/80 mb-2">
-                            <span>Dalam Proses</span>
-                            <span class="text-secondary-fixed font-bold tabular-nums">{{ $laporanProses }} ({{ $pctProses }}%)</span>
-                        </div>
-                        <div class="w-full bg-white/10 rounded-full h-2"><div class="bg-secondary-fixed h-2 rounded-full" style="width: {{ $pctProses }}%"></div></div>
-                    </div>
+
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mb-6">
+                    <span class="inline-flex items-center gap-2 font-label-sm text-label-sm text-on-primary/80">
+                        <span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed shadow-[0_0_8px_rgba(165,239,239,.7)]"></span>
+                        Laporan Masuk
+                        <strong class="text-on-primary font-bold tabular-nums">{{ $totalMasuk }}</strong>
+                    </span>
+                    <span class="inline-flex items-center gap-2 font-label-sm text-label-sm text-on-primary/80">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.7)]"></span>
+                        Selesai Ditindaklanjuti
+                        <strong class="text-on-primary font-bold tabular-nums">{{ $totalSelesai }}</strong>
+                    </span>
                 </div>
+
+                <svg viewBox="0 0 {{ $w }} {{ $h }}" class="w-full h-auto overflow-visible" role="img" aria-label="Diagram garis laporan pengaduan per bulan tahun {{ $grafikPengaduan['tahun'] }}">
+                    <defs>
+                        <linearGradient id="gradMasuk" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#a5efef" stop-opacity=".32"/>
+                            <stop offset="100%" stop-color="#a5efef" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+
+                    @foreach ($gridVals as $gv)
+                    <line x1="{{ $padL }}" x2="{{ $w - $padR }}" y1="{{ round($cy($gv)) }}" y2="{{ round($cy($gv)) }}" stroke="rgba(255,255,255,.12)" stroke-width="1" stroke-dasharray="{{ $gv == 0 ? 'none' : '3 4' }}"/>
+                    <text x="{{ $padL - 8 }}" y="{{ round($cy($gv)) + 3 }}" text-anchor="end" font-size="9" fill="rgba(255,255,255,.45)">{{ (int) $gv }}</text>
+                    @endforeach
+
+                    <polygon points="{{ $areaMasuk }}" fill="url(#gradMasuk)" class="ctb-area-fade"/>
+
+                    <polyline points="{{ $ptsMasuk }}" fill="none" stroke="#a5efef" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ctb-line-draw"/>
+                    <polyline points="{{ $ptsSelesai }}" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="ctb-line-draw" style="animation-delay:.2s"/>
+
+                    @foreach ($grafikPengaduan['masuk'] as $i => $v)
+                    <circle cx="{{ round($cx($i)) }}" cy="{{ round($cy($v)) }}" r="3" fill="#0b2a5b" stroke="#a5efef" stroke-width="2">
+                        <title>{{ $bulan[$i] }} {{ $grafikPengaduan['tahun'] }}: {{ $v }} laporan masuk</title>
+                    </circle>
+                    @endforeach
+                    @foreach ($grafikPengaduan['selesai'] as $i => $v)
+                    <circle cx="{{ round($cx($i)) }}" cy="{{ round($cy($v)) }}" r="2.5" fill="#34d399">
+                        <title>{{ $bulan[$i] }} {{ $grafikPengaduan['tahun'] }}: {{ $v }} selesai ditindaklanjuti</title>
+                    </circle>
+                    @endforeach
+
+                    @foreach ($bulan as $i => $b)
+                    <text x="{{ round($cx($i)) }}" y="{{ $h - 10 }}" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.55)">{{ $b }}</text>
+                    @endforeach
+                </svg>
             </div>
         </div>
     </div>
