@@ -102,7 +102,7 @@
 </div>
 
 <!-- Contact Info -->
-<div class="lg:col-span-5 bg-primary pattern-hero text-on-primary rounded-[2rem] p-8 relative overflow-hidden shadow-float lg:-rotate-1">
+<div class="lg:col-span-5 bg-primary pattern-hero text-on-primary rounded-[2.5rem] lg:rounded-[3rem] p-8 relative overflow-hidden shadow-float">
 <div class="ctb-blob-b absolute -top-20 -right-10 w-64 h-64 bg-secondary/25 rounded-full blur-3xl" aria-hidden="true"></div>
 <div class="ctb-blob-a absolute -bottom-20 -left-10 w-64 h-64 bg-primary-tint/40 rounded-full blur-3xl" aria-hidden="true"></div>
 <div class="relative z-10 flex flex-col">
@@ -139,7 +139,7 @@
 </div>
 @if ($maps = $siteSettings['maps_url'] ?? null)
 <div class="pt-8">
-<iframe title="Lokasi {{ $siteSettings['site_name'] ?? '' }}" src="{{ $maps }}" loading="lazy" class="w-full h-56 rounded-xl border-0"></iframe>
+<iframe title="Lokasi {{ $siteSettings['site_name'] ?? '' }}" src="{{ $maps }}" loading="lazy" class="w-full h-56 rounded-2xl border-0"></iframe>
 </div>
 @endif
 </div>
