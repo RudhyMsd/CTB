@@ -137,7 +137,7 @@
             </div>
 
             {{-- Action / Mobile Menu --}}
-            <div class="flex items-center gap-2 ml-3 shrink-0">
+            <div class="flex items-center gap-2 ml-auto lg:ml-3 shrink-0">
 
                 <a
                     href="{{ route('sp4n') }}"

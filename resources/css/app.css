@@ -214,11 +214,6 @@ body {
    CTB — Pattern & helpers
    ========================= */
 
-.pattern-bg {
-    background-image: radial-gradient(rgba(11, 42, 91, 0.05) 1px, transparent 1px);
-    background-size: 22px 22px;
-}
-
 .pattern-hero {
     background-image:
         radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
@@ -243,23 +238,6 @@ body {
 
 .ctb-blob-a { animation: ctb-drift-a 18s ease-in-out infinite; }
 .ctb-blob-b { animation: ctb-drift-b 24s ease-in-out infinite; }
-
-/* =========================
-   CTB — Marquee ticker
-   ========================= */
-
-@keyframes ctb-marquee {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-}
-
-.ctb-marquee-track {
-    animation: ctb-marquee 32s linear infinite;
-}
-
-.ctb-marquee:hover .ctb-marquee-track {
-    animation-play-state: paused;
-}
 
 /* =========================
    CTB — Hero card-deck
@@ -337,22 +315,6 @@ body {
 
 [x-cloak] {
     display: none !important;
-}
-
-/* =========================
-   CTB — Teks & ikon bantu
-   ========================= */
-
-.ctb-link {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ctb-link:hover {
-    background-size: 100% 1px;
 }
 
 /* =========================

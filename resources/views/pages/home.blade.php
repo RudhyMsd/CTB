@@ -12,12 +12,12 @@
     <div class="ctb-blob-b absolute bottom-0 right-0 w-[30rem] h-[30rem] rounded-full bg-secondary/25 blur-3xl translate-y-1/4" aria-hidden="true"></div>
     <div class="ctb-blob-a absolute top-1/3 right-1/4 w-72 h-72 rounded-full bg-primary-fixed-dim/15 blur-3xl" aria-hidden="true"></div>
 
-    <div class="relative z-10 px-4 lg:px-margin-desktop max-w-container-max mx-auto w-full lg:grid lg:grid-cols-12 gap-14 py-16 lg:py-24">
+    <div class="relative z-10 px-4 lg:px-margin-desktop max-w-container-max mx-auto w-full lg:grid lg:grid-cols-12 gap-14 pt-24 pb-16 lg:py-24">
 
         {{-- Left: editorial copy, slightly rotated pill --}}
         <div class="lg:col-span-7 flex flex-col justify-center hero-stagger">
             <div
-                class="mb-10 lg:mb-12 w-max -mt-10 lg:-mt-20"
+                class="mb-10 lg:mb-12 w-max lg:-mt-20"
                 x-data="{ now: new Date() }"
                 x-init="setInterval(() => now = new Date(), 1000)"
             >
