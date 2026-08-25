@@ -319,6 +319,19 @@ img.reveal-img.revealed {
     transform: translateY(0) scale(1);
 }
 
+.gallery-overlay {
+    opacity: 1;
+}
+
+@media (min-width: 640px) {
+    .gallery-overlay {
+        opacity: 0;
+    }
+    .group:hover .gallery-overlay {
+        opacity: 1;
+    }
+}
+
 @keyframes ctb-fade {
     from { opacity: 0; }
     to   { opacity: 1; }

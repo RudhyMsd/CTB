@@ -156,27 +156,27 @@
 </script>
 
 <!-- Statistik band -->
-<section class="relative z-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto my-14 lg:my-20">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6 lg:gap-x-10">
-        <div class="border-l-2 border-secondary pl-5 reveal" style="--reveal-d:.05s">
-            <span class="material-symbols-outlined text-secondary text-[22px] mb-2">group</span>
-            <div class="font-display-lg text-display-lg-mobile font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_penduduk'] ?? 0), 0, ".", ".") }}</div>
-            <p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Penduduk</p>
+<section class="relative z-20 px-2 lg:px-margin-desktop max-w-container-max mx-auto my-14 lg:my-20">
+    <div class="gap-y-6 gap-x-1 lg:gap-x-10" style="display:grid; grid-template-columns: repeat(4, minmax(0, 1fr));">
+        <div class="border-l-2 border-secondary text-center px-2 lg:px-5 reveal" style="--reveal-d:.05s">
+            <span class="material-symbols-outlined hidden lg:inline text-secondary text-[22px] mb-2">group</span>
+            <div class="text-base lg:text-display-lg-mobile font-display-lg font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_penduduk'] ?? 0), 0, ".", ".") }}</div>
+            <p class="text-[9px] lg:text-label-sm text-on-surface-variant mt-0.5 lg:mt-2">Penduduk</p>
         </div>
-        <div class="border-l-2 border-primary pl-5 reveal" style="--reveal-d:.15s">
-            <span class="material-symbols-outlined text-primary text-[22px] mb-2">family_home</span>
-            <div class="font-display-lg text-display-lg-mobile font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_kk'] ?? 0), 0, ".", ".") }}</div>
-            <p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Kepala Keluarga</p>
+        <div class="border-l-2 border-primary text-center px-2 lg:px-5 reveal" style="--reveal-d:.15s">
+            <span class="material-symbols-outlined hidden lg:inline text-primary text-[22px] mb-2">family_home</span>
+            <div class="text-base lg:text-display-lg-mobile font-display-lg font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_kk'] ?? 0), 0, ".", ".") }}</div>
+            <p class="text-[9px] lg:text-label-sm text-on-surface-variant mt-0.5 lg:mt-2">Kepala Keluarga</p>
         </div>
-        <div class="border-l-2 border-secondary pl-5 reveal" style="--reveal-d:.25s">
-            <span class="material-symbols-outlined text-secondary text-[22px] mb-2">location_city</span>
-            <div class="font-display-lg text-display-lg-mobile font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_kelurahan'] ?? 0), 0, ".", ".") }}</div>
-            <p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Kelurahan</p>
+        <div class="border-l-2 border-secondary text-center px-2 lg:px-5 reveal" style="--reveal-d:.25s">
+            <span class="material-symbols-outlined hidden lg:inline text-secondary text-[22px] mb-2">location_city</span>
+            <div class="text-base lg:text-display-lg-mobile font-display-lg font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_kelurahan'] ?? 0), 0, ".", ".") }}</div>
+            <p class="text-[9px] lg:text-label-sm text-on-surface-variant mt-0.5 lg:mt-2">Kelurahan</p>
         </div>
-        <div class="border-l-2 border-primary pl-5 reveal" style="--reveal-d:.35s">
-            <span class="material-symbols-outlined text-primary text-[22px] mb-2">home_work</span>
-            <div class="font-display-lg text-display-lg-mobile font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_rt'] ?? 0), 0, ".", ".") }}</div>
-            <p class="font-label-sm text-label-sm text-on-surface-variant mt-2">Rukun Tetangga (RT)</p>
+        <div class="border-l-2 border-primary text-center px-2 lg:px-5 reveal" style="--reveal-d:.35s">
+            <span class="material-symbols-outlined hidden lg:inline text-primary text-[22px] mb-2">home_work</span>
+            <div class="text-base lg:text-display-lg-mobile font-display-lg font-bold text-primary tabular-nums leading-none">{{ number_format((int) ($siteSettings['jumlah_rt'] ?? 0), 0, ".", ".") }}</div>
+            <p class="text-[9px] lg:text-label-sm text-on-surface-variant mt-0.5 lg:mt-2">Rukun Tetangga</p>
         </div>
     </div>
 </section>
@@ -185,7 +185,7 @@
 <section class="py-10 lg:py-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
-        <div class="lg:col-span-5 reveal relative order-2 lg:order-1">
+        <div class="lg:col-span-5 reveal relative">
             {{-- offset accent frame --}}
             <div class="absolute -top-6 -left-6 w-28 h-28 -rotate-6 rounded-3xl bg-secondary-container/70" aria-hidden="true"></div>
             <div class="absolute -bottom-6 -right-5 w-36 h-36 rotate-6 rounded-3xl bg-primary-container/70" aria-hidden="true"></div>
@@ -206,7 +206,7 @@
             </div>
         </div>
 
-        <div class="lg:col-span-7 reveal order-1 lg:order-2">
+        <div class="lg:col-span-7 reveal">
             <div class="flex items-center gap-3 mb-4">
                 <div class="w-8 h-[2px] bg-secondary"></div>
                 <span class="font-label-bold text-label-bold text-secondary uppercase tracking-widest">Sambutan</span>
@@ -224,7 +224,7 @@
 
 <!-- Layanan Utama (editorial rows) -->
 <section class="py-10 lg:py-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
-    <div class="flex flex-col md:flex-row justify-between items-end mb-6 gap-4 reveal">
+    <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-6 gap-4 reveal">
         <div>
             <div class="flex items-center gap-3 mb-3">
                 <div class="w-8 h-[2px] bg-secondary"></div>
@@ -265,10 +265,10 @@
 
 <!-- Pengaduan Masyarakat (SP4N-LAPOR!) -->
 <section class="py-10 lg:py-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
-    <div class="bg-primary rounded-[2.5rem] overflow-hidden relative shadow-float pattern-hero -rotate-[0.4deg]">
+    <div class="bg-primary rounded-[2.5rem] overflow-hidden relative shadow-float pattern-hero lg:-rotate-[0.4deg]">
         <div class="ctb-blob-b absolute -top-24 -right-10 w-80 h-80 bg-secondary/30 rounded-full blur-3xl" aria-hidden="true"></div>
         <div class="ctb-blob-a absolute -bottom-24 -left-10 w-80 h-80 bg-primary-tint/40 rounded-full blur-3xl" aria-hidden="true"></div>
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 p-8 md:p-14 lg:p-16 items-center rotate-[0.4deg]">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 p-8 md:p-14 lg:p-16 items-center lg:rotate-[0.4deg]">
 
             <div class="reveal">
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 ring-1 ring-white/15 rotate-1 mb-6">
@@ -367,7 +367,7 @@
 
 <!-- Kabar Kecamatan (Berita) -->
 <section class="py-10 lg:py-20 px-4 lg:px-margin-desktop max-w-container-max mx-auto">
-    <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 reveal">
+    <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-10 gap-4 reveal">
         <div>
             <div class="flex items-center gap-3 mb-3">
                 <div class="w-8 h-[2px] bg-secondary"></div>

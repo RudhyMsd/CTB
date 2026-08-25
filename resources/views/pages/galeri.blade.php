@@ -40,13 +40,13 @@
 <span class="material-symbols-outlined text-[48px] text-primary-fixed-dim">photo</span>
 </div>
 @endif
-<div class="absolute inset-0 bg-gradient-to-t from-on-surface/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/70 via-transparent to-transparent gallery-overlay transition-opacity duration-300 flex items-end p-5">
 <div>
 @if ($item->category)
 <span class="font-label-sm text-label-sm bg-surface-tint text-on-primary px-2 py-0.5 rounded uppercase tracking-wider">{{ $item->category }}</span>
 @endif
 @if ($item->title)
-<h3 class="font-label-bold text-label-bold text-white mt-2">{{ $item->title }}</h3>
+<h3 class="font-headline-sm text-headline-sm text-white mt-2">{{ $item->title }}</h3>
 @endif
 @if ($item->caption)
 <p class="font-body-md text-body-md text-white/90 line-clamp-2 mt-1">{{ $item->caption }}</p>
