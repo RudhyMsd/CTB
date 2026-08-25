@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Tentang Kami - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -13,7 +14,7 @@
 />
 
 <div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
-<section class="col-span-4 md:col-span-12 mb-stack-lg grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<section class="reveal col-span-4 md:col-span-12 mb-stack-lg grid grid-cols-1 md:grid-cols-12 gap-gutter">
 <div class="md:col-span-7 flex flex-col justify-center">
 <h2 class="font-headline-lg text-headline-lg text-primary mb-6">Tentang Tarakan Barat</h2>
 <div class="font-body-md text-body-md text-on-surface-variant space-y-4">
@@ -32,7 +33,7 @@
 </div>
 </div>
 </section>
-<section class="col-span-4 md:col-span-12 mb-stack-lg">
+<section class="reveal col-span-4 md:col-span-12 mb-stack-lg">
 <h2 class="font-headline-lg text-headline-lg text-primary mb-6 text-center">Tugas &amp; Fungsi Utama</h2>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
 @php

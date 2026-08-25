@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Daftar Kelurahan - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -16,7 +17,7 @@
 
 <section class="col-span-4 md:col-span-12 mb-stack-lg">
 @forelse ($kelurahan as $kel)
-<div class="flex flex-col md:flex-row gap-gutter bg-surface-container-lowest border border-outline-variant/60 rounded-xl shadow-sm overflow-hidden mb-stack-md">
+<div class="flex flex-col md:flex-row gap-gutter bg-surface-container-lowest border border-outline-variant/60 rounded-xl shadow-sm overflow-hidden mb-stack-md reveal">
 <div class="md:w-64 md:shrink-0 h-48 md:h-auto relative">
 @if ($img = media_url($kel->image))
 <img class="w-full h-full object-cover" src="{{ $img }}" alt="{{ $kel->name }}">

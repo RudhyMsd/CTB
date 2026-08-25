@@ -2,6 +2,10 @@
 
 @section('title', 'Beranda - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
+@section('splash')
+<x-public.splash-screen />
+@endsection
+
 @section('content')
 
 <!-- Hero Carousel -->
@@ -69,7 +73,7 @@
         </div>
 
         {{-- Right: stacked card-deck banner --}}
-        <div class="hidden md:flex lg:col-span-5 relative self-center items-center lg:mt-0">
+        <div class="hidden md:flex lg:col-span-5 relative self-center items-center lg:mt-0 hero-deck-anim">
 
             {{-- the deck --}}
             <div class="relative w-[min(88vw,400px)] xl:w-[430px] h-[min(112vw,520px)] xl:h-[560px]">
@@ -136,6 +140,17 @@
 
     section.addEventListener('mouseenter', stop);
     section.addEventListener('mouseleave', start);
+
+    cards.forEach(function (card, idx) {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', function () {
+            if (idx === active) return;
+            active = idx;
+            layout();
+            start();
+        });
+    });
+
     start();
 })();
 </script>
@@ -424,10 +439,15 @@
         <p class="font-body-md text-body-md text-on-surface-variant">Belum ada bukti tindak lanjut yang dipublikasikan.</p>
     </div>
     @else
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-        @foreach ($bukti as $item)
-            <x-public.bukti-card :item="$item" />
-        @endforeach
+    <div class="overflow-hidden reveal">
+        <div class="marquee-track">
+            @foreach ($bukti as $item)
+                <div class="flex-shrink-0 w-[min(85vw,340px)] h-[420px]"><x-public.bukti-card :item="$item" /></div>
+            @endforeach
+            @foreach ($bukti as $item)
+                <div class="flex-shrink-0 w-[min(85vw,340px)] h-[420px]"><x-public.bukti-card :item="$item" /></div>
+            @endforeach
+        </div>
     </div>
     @endif
 </section>

@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', ($item->title ?? 'Berita').' - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -13,7 +14,7 @@
 
 <div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 
-<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl overflow-hidden">
+<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl overflow-hidden reveal">
 <!-- Header -->
 <header class="p-6 md:p-10 border-b border-outline-variant/60">
 <div class="flex flex-wrap items-center gap-3 mb-4 text-on-surface-variant">

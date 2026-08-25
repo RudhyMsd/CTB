@@ -1,4 +1,4 @@
-<header x-data="{ open: false, scrolled: false }" x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24" class="fixed top-0 left-0 w-full z-50">
+<header x-data="{ open: false, scrolled: false }" x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24" class="fixed top-0 left-0 w-full z-50 nav-anim">
 
     <nav class="w-full border-b transition-all duration-300" :class="scrolled ? 'bg-surface/80 backdrop-blur-xl border-outline-variant/60' : 'nav-clear'">
 
@@ -6,6 +6,7 @@
 
             {{-- Logo --}}
             <a
+                id="navbar-logo"
                 href="{{ route('home') }}"
                 class="font-display-lg text-lg lg:text-headline-md font-bold text-primary nav-tint flex items-center gap-2 min-w-0"
             >

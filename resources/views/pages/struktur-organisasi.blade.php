@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Struktur Organisasi - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -14,7 +15,7 @@
 
 <div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 
-<section class="col-span-4 md:col-span-12 mb-stack-lg">
+<section class="reveal col-span-4 md:col-span-12 mb-stack-lg">
 <div class="max-w-5xl mx-auto rounded-xl overflow-hidden border border-outline-variant/60 border-t-[3px] border-t-secondary shadow-sm bg-surface-container-lowest">
 <div class="px-6 py-4 border-b border-outline-variant/60 bg-surface-container-high/40">
 <h2 class="font-headline-lg text-headline-lg text-primary text-center">Struktur Organisasi</h2>
@@ -32,7 +33,7 @@
 </div>
 </section>
 
-<section class="col-span-4 md:col-span-12 mb-stack-lg">
+<section class="reveal col-span-4 md:col-span-12 mb-stack-lg">
 <div class="max-w-6xl mx-auto">
 <div class="text-center mb-8">
 <h2 class="font-headline-lg text-headline-lg text-primary">Daftar Pejabat</h2>

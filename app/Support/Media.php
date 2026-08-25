@@ -17,6 +17,10 @@ class Media
         }
 
         if (Str::startsWith($path, ['http://', 'https://', '//'])) {
+            if (preg_match('#drive\.google\.com/uc\?id=([-\w]+)#', $path, $m)) {
+                return 'https://drive.google.com/thumbnail?id='.$m[1].'&sz=w1200';
+            }
+
             return $path;
         }
 

@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Profil PPID - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -14,7 +15,7 @@
 
 <div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 
-<section class="mb-stack-lg">
+<section class="reveal mb-stack-lg">
 <div class="flex flex-col items-center">
 @if ($struktur = media_url($siteSettings['ppid_struktur_image'] ?? null))
 <div class="rounded-xl overflow-hidden border border-outline-variant/60 shadow-sm bg-surface-container-high mb-8">
@@ -26,7 +27,7 @@
 <p>Kami berkomitmen untuk menyediakan akses informasi yang mudah, akurat, dan dapat dipertanggungjawabkan bagi seluruh pemangku kepentingan. Masyarakat dapat mengajukan permohonan informasi terkait program kerja, anggaran, serta dokumen publik lainnya melalui layanan permohonan informasi yang tersedia di website ini.</p>
 </div>
 <div class="mt-8 flex flex-wrap gap-4">
-<a class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-bold text-label-bold hover:bg-primary-container transition-colors" href="{{ route('ppid.permohonan') }}">Ajukan Permohonan <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+<a class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-bold text-label-bold hover:bg-primary-container transition-colors" href="https://www.lapor.go.id/" target="_blank" rel="noopener noreferrer">Ajukan Laporan <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
 <a class="inline-flex items-center gap-2 bg-transparent border border-secondary text-secondary px-6 py-3 rounded-lg font-label-bold text-label-bold hover:bg-surface-container transition-colors" href="{{ route('ppid.documents') }}">Dokumen Publik</a>
 </div>
 </div>

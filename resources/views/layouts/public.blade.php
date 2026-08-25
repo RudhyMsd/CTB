@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="@yield('html-class')">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&family=Poppins:wght@600;700&display=swap"
         rel="stylesheet"
     >
 
@@ -49,7 +49,8 @@
 
     {{-- Page Content --}}
     <main id="content">
-        <div>
+        @yield('splash')
+        <div class="page-body">
             @yield('content')
         </div>
     </main>

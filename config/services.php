@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'google_form' => [
+        'webhook_token' => env('GOOGLE_FORM_WEBHOOK_TOKEN'),
+    ],
+
 ];

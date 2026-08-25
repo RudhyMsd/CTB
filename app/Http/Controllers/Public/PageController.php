@@ -249,32 +249,6 @@ class PageController extends Controller
         return view('pages.contact', compact('bukti'));
     }
 
-    public function contactStore(Request $request)
-    {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:20'],
-            'email' => ['nullable', 'email'],
-            'category' => ['required', 'string', 'in:Administrasi,Infrastruktur,Kebersihan,Keamanan'],
-            'subject' => ['required', 'string', 'max:255'],
-            'message' => ['required', 'string'],
-            'photo' => ['nullable', 'image', 'mimes:jpeg,png,webp,gif', 'max:30720'],
-        ]);
-
-        $data['email'] = $request->email ?: null;
-
-        if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('uploads/pesan-masuk', 'public');
-        }
-
-        $data['kode_tiket'] = PesanMasuk::generateKodeTiket();
-        $pesan = PesanMasuk::create($data);
-
-        ActivityLogger::log('create', 'pesan_masuk', 'Pesan masuk baru: '.$data['subject'].' dari '.($data['name'] ?? '-').' — kode '.$pesan->kode_tiket);
-
-        return redirect()->route('contact')->with('success', 'Pesan Anda telah terkirim. Terima kasih!')->with('kode', $pesan->kode_tiket);
-    }
-
     public function pengaduanStatus(Request $request)
     {
         return view('pages.pengaduan-status', ['kode' => $request->query('kode_tiket')]);
@@ -284,11 +258,26 @@ class PageController extends Controller
     {
         $request->validate(['kode_tiket' => ['required', 'string', 'max:50']]);
 
-        $pesan = PesanMasuk::where('kode_tiket', $request->kode_tiket)->first();
+        $query = trim($request->kode_tiket);
+        $digits = preg_replace('/\D/', '', $query);
+
+        $results = PesanMasuk::latest()
+            ->where(function ($w) use ($query, $digits) {
+                $w->where('kode_tiket', $query);
+
+                if ($digits !== '') {
+                    $w->orWhereRaw(
+                        "REPLACE(REPLACE(REPLACE(phone, '-', ''), ' ', ''), '+', '') LIKE ?",
+                        ['%'.$digits.'%']
+                    );
+                }
+            })
+            ->get();
 
         return view('pages.pengaduan-status', [
-            'pengaduan' => $pesan,
-            'kode' => $request->kode_tiket,
+            'pengaduan' => $results->count() === 1 ? $results->first() : null,
+            'hasil' => $results,
+            'kode' => $query,
             'checked' => true,
         ]);
     }

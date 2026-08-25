@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Cek Status Pengaduan - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -16,12 +17,12 @@ $statusInfo = [
 <x-public.page-hero
     eyebrow="Layanan"
     title="Cek Status Pengaduan"
-    subtitle="Masukkan kode pengaduan Anda untuk melihat status terbaru, bukti foto, dan tanggapan dari petugas."
+    subtitle="Masukkan nomor HP yang Anda gunakan saat melapor (atau kode pengaduan) untuk melihat status terbaru dan tanggapan dari petugas."
     icon="manage_search"
     crumb="Cek Status Pengaduan"
 />
 
-<section class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16 pb-stack-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<section class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16 pb-stack-lg grid grid-cols-1 lg:grid-cols-3 gap-gutter reveal">
 <div class="lg:col-span-2">
 <div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 md:p-10">
 
@@ -38,9 +39,9 @@ $statusInfo = [
 <form method="POST" action="{{ route('pengaduan.status.check') }}" class="space-y-6">
 @csrf
 <div>
-<label class="font-label-md text-label-md text-on-surface mb-2 block" for="kode_tiket">Kode Pengaduan <span class="text-error">*</span></label>
+<label class="font-label-md text-label-md text-on-surface mb-2 block" for="kode_tiket">Masukkan No HP</label>
 <div class="flex flex-col sm:flex-row gap-3">
-<input class="w-full px-4 py-3 rounded-lg border border-outline-variant/60 bg-surface-container-high focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" type="text" name="kode_tiket" id="kode_tiket" placeholder="contoh: ADU-20260820-XXXXXX" value="{{ $kode ?? '' }}" required>
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant/60 bg-surface-container-high focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" type="text" name="kode_tiket" id="kode_tiket" placeholder="mis: 081234567890" value="{{ $kode ?? '' }}" required>
 <button class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-lg font-label-bold text-label-bold hover:bg-primary-container transition-colors whitespace-nowrap" type="submit">
 <span class="material-symbols-outlined text-[18px]">search</span> Lacak Status
 </button>
@@ -49,8 +50,17 @@ $statusInfo = [
 </form>
 
 @if ($checked ?? false)
-<div class="mt-10">
-@if ($pengaduan)
+<div class="mt-10 space-y-8">
+@if (($hasil ?? collect())->isEmpty())
+<div class="rounded-xl border border-error/40 bg-error-container/30 p-8 text-center">
+<span class="material-symbols-outlined text-[48px] text-error mb-2 inline-block">search_off</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-2">Pengaduan tidak ditemukan</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+Pastikan nomor HP atau kode pengaduan yang Anda masukkan benar dan sesuai dengan yang digunakan saat melapor.
+</p>
+</div>
+@else
+@foreach (($hasil ?? collect()) as $pengaduan)
 @php $st = $statusInfo[$pengaduan->status] ?? $statusInfo['terkirim']; @endphp
 <div class="rounded-xl border border-outline-variant/60 bg-surface-container-high overflow-hidden">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 border-b border-outline-variant/60">
@@ -124,15 +134,7 @@ $statusInfo = [
 </div>
 </div>
 </div>
-
-@else
-<div class="rounded-xl border border-error/40 bg-error-container/30 p-8 text-center">
-<span class="material-symbols-outlined text-[48px] text-error mb-2 inline-block">search_off</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-2">Kode pengaduan tidak ditemukan</h3>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
-Pastikan kode pengaduan yang Anda masukkan benar. Kode dapat dilihat pada bukti saat pengaduan dikirim.
-</p>
-</div>
+@endforeach
 @endif
 </div>
 @endif

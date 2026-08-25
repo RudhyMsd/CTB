@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Visi & Misi - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -14,7 +15,7 @@
 
 <div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 
-<section class="col-span-4 md:col-span-12 mb-stack-lg">
+<section class="reveal col-span-4 md:col-span-12 mb-stack-lg">
 <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
 <div class="md:col-span-5 bg-primary rounded-xl p-8 flex flex-col justify-center text-on-primary shadow-sm relative overflow-hidden">
 <div class="absolute -right-12 -bottom-12 opacity-10">

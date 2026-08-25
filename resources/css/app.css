@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&family=Poppins:wght@600;700&display=swap');
 
 @import 'tailwindcss';
 
@@ -188,7 +188,7 @@
    ========================= */
 
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
 }
 
 body {
@@ -256,28 +256,67 @@ body {
     animation: ctb-fade 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.hero-stagger > * {
+.nav-anim {
     opacity: 0;
-    animation: ctb-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform: translateY(-20px);
 }
 
-.hero-stagger > *:nth-child(1) { animation-delay: 0.05s; }
-.hero-stagger > *:nth-child(2) { animation-delay: 0.15s; }
-.hero-stagger > *:nth-child(3) { animation-delay: 0.25s; }
-.hero-stagger > *:nth-child(4) { animation-delay: 0.35s; }
-.hero-stagger > *:nth-child(5) { animation-delay: 0.45s; }
+html.splash-done .nav-anim {
+    animation: ctb-rise 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-stagger > * {
+    opacity: 0;
+}
+
+html.splash-done .hero-stagger > * {
+    animation: ctb-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html.splash-done .hero-stagger > *:nth-child(1) { animation-delay: 0.3s; }
+html.splash-done .hero-stagger > *:nth-child(2) { animation-delay: 0.38s; }
+html.splash-done .hero-stagger > *:nth-child(3) { animation-delay: 0.46s; }
+html.splash-done .hero-stagger > *:nth-child(4) { animation-delay: 0.54s; }
+html.splash-done .hero-stagger > *:nth-child(5) { animation-delay: 0.62s; }
+
+.hero-deck-anim {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+}
+
+html.splash-done .hero-deck-anim {
+    animation: ctb-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.page-body {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    animation: ctb-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 .reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(4rem);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--reveal-d, 0s);
-    will-change: opacity, transform;
 }
 
 .reveal.revealed {
     opacity: 1;
     transform: translateY(0);
+}
+
+img.reveal-img {
+    opacity: 0;
+    transform: translateY(4rem) scale(0.95);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+img.reveal-img.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
 }
 
 @keyframes ctb-fade {
@@ -311,6 +350,26 @@ body {
 
 .hero-slide.hero-active {
     opacity: 1;
+}
+
+/* =========================
+   CTB — Marquee scroll
+   ========================= */
+
+.marquee-track {
+    display: flex;
+    gap: 1.25rem;
+    width: max-content;
+    animation: marquee-left 30s linear infinite;
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
 }
 
 [x-cloak] {
@@ -371,6 +430,46 @@ nav.nav-clear {
 }
 
 /* =========================
+   CTB — Splash Screen Intro
+   ========================= */
+
+@keyframes splash-bg-in {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes splash-pop {
+    from { transform: scale(0.3) translateY(40px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes splash-cursor {
+    0%, 100% { border-color: var(--splash-cursor-color, #ffffff); }
+    50%      { border-color: transparent; }
+}
+
+.splash-bg-in {
+    animation: splash-bg-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splash-pop {
+    animation: splash-pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+}
+
+.splash-cursor::after {
+    content: '';
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: currentColor;
+    margin-left: 3px;
+    vertical-align: text-bottom;
+    animation: splash-cursor 0.8s step-end infinite;
+}
+
+/* =========================
    CTB — Reduced Motion (accessibility)
    ========================= */
 
@@ -382,7 +481,25 @@ nav.nav-clear {
         scroll-behavior: auto !important;
     }
 
-    .reveal, .hero-stagger > * {
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        translate: none !important;
+    }
+
+    .reveal-img {
+        opacity: 1 !important;
+        transform: none !important;
+        translate: none !important;
+        scale: none !important;
+    }
+
+    .hero-stagger > * {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .page-body {
         opacity: 1 !important;
         transform: none !important;
     }

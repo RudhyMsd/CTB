@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Berita - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -41,7 +42,7 @@
 
 @if ($featured)
 <!-- Featured News (Bento-style Asymmetric Layout) -->
-<section class="mt-stack-md grid grid-cols-1 lg:grid-cols-12 gap-0 rounded-2xl overflow-hidden bg-surface-container-lowest border border-outline-variant/60 transition-all duration-300 hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] group">
+<section class="mt-stack-md grid grid-cols-1 lg:grid-cols-12 gap-0 rounded-2xl overflow-hidden bg-surface-container-lowest border border-outline-variant/60 transition-all duration-300 hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] group reveal">
 <!-- Featured Image Area -->
 <div class="lg:col-span-8 relative h-64 sm:h-80 lg:h-[480px] overflow-hidden bg-surface-variant">
 @if ($img = media_url($featured->thumbnail))
@@ -81,7 +82,7 @@
 </section>
 @endif
 
-<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter mt-stack-lg">
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter mt-stack-lg reveal">
 @forelse ($items as $item)
 <article class="bg-surface-container-lowest rounded-2xl border border-outline-variant/60 overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] hover:-translate-y-1 relative">
 <!-- Top Accent Line -->

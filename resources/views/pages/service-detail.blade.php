@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', $layanan->title.' - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -18,7 +19,7 @@
 <!-- Left Column: Detailed Information (8 cols) -->
 <div class="lg:col-span-8 flex flex-col gap-stack-lg">
 <!-- Deskripsi Layanan -->
-<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
+<section class="reveal bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
 <div class="absolute top-0 left-0 w-full h-[3px] bg-secondary"></div>
 <h2 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
 <span class="material-symbols-outlined text-secondary">info</span>
@@ -31,7 +32,7 @@
 </section>
 <!-- Persyaratan -->
 @if ($requirements->count())
-<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
+<section class="reveal bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
 <div class="absolute top-0 left-0 w-full h-[3px] bg-secondary"></div>
 <h2 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
 <span class="material-symbols-outlined text-secondary">assignment</span>
@@ -48,7 +49,7 @@
 </section>
 @endif
 <!-- Prosedur (Stepped) -->
-<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
+<section class="reveal bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 card-shadow-hover transition-shadow relative overflow-hidden">
 <div class="absolute top-0 left-0 w-full h-[3px] bg-secondary"></div>
 <h2 class="font-headline-md text-headline-md text-primary mb-6 flex items-center gap-2">
 <span class="material-symbols-outlined text-secondary">format_list_numbered</span>
@@ -74,7 +75,7 @@
 <!-- Right Column: Action Sidebar (4 cols) -->
 <div class="lg:col-span-4 flex flex-col gap-stack-md">
 <!-- Action Card -->
-<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 sticky top-[100px] shadow-sm">
+<div class="reveal bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 sticky top-[100px] shadow-sm">
 <h3 class="font-headline-md text-headline-md text-primary mb-4">Panduan &amp; Informasi</h3>
 <p class="font-body-md text-body-md text-on-surface-variant mb-6">Silakan hubungi petugas pelayanan di loket atau gunakan kontak resmi kecamatan untuk informasi lebih lanjut.</p>
 <a href="{{ route('services') }}" class="flex items-center justify-center gap-2 w-full bg-primary text-on-primary font-label-bold text-label-bold py-3 px-4 rounded-lg hover:bg-primary-container transition-colors mb-4">

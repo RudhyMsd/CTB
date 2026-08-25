@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Bukti Tindak Lanjut Pengaduan - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -20,7 +21,7 @@
         <p class="font-body-md text-body-md text-on-surface-variant">Belum ada bukti tindak lanjut yang dipublikasikan.</p>
     </div>
     @else
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+    <div class="reveal grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
         @foreach ($bukti as $item)
             <x-public.bukti-card :item="$item" />
         @endforeach

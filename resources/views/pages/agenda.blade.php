@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Agenda Kegiatan - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -15,7 +16,7 @@
 <div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16 pb-10 lg:pb-16">
 
 @forelse ($items as $index => $item)
-<article class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] transition-all duration-300 {{ $index > 0 ? 'mt-gutter' : '' }}">
+<article class="reveal bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] transition-all duration-300 {{ $index > 0 ? 'mt-gutter' : '' }}">
 <!-- Date block -->
 <div class="shrink-0 w-full sm:w-24 text-center bg-surface-variant rounded-xl py-4 px-3">
 <div class="font-display-lg text-display-lg text-primary leading-none" style="font-size: 2.25rem;">{{ $item->event_date->format('d') }}</div>

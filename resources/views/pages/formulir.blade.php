@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Download Formulir - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -21,7 +22,7 @@
 </div>
 @else
 <!-- Form Table -->
-<div class="bg-surface-container-lowest border-t-[3px] border-t-secondary border-x border-b border-outline-variant/60 rounded-b-xl rounded-t-md overflow-hidden shadow-sm transition-shadow hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] mb-stack-lg">
+<div class="reveal bg-surface-container-lowest border-t-[3px] border-t-secondary border-x border-b border-outline-variant/60 rounded-b-xl rounded-t-md overflow-hidden shadow-sm transition-shadow hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)] mb-stack-lg">
 <div class="overflow-x-auto">
 <table class="w-full text-left border-collapse min-w-[640px]">
 <thead>

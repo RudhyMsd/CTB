@@ -238,6 +238,10 @@
 <label class="block font-label-bold text-label-bold text-on-surface">URL Tombol Lapor (link ke lapor.go.id)</label>
 <input name="sp4n_lapor_url" type="url" value="{{ old('sp4n_lapor_url', $settings['sp4n_lapor_url'] ?? '') }}" class="w-full px-3 py-2 bg-surface-container-lowest border border-border-subtle rounded font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
 </div>
+<div class="space-y-2">
+<label class="block font-label-bold text-label-bold text-on-surface">URL Google Form Pengaduan (halaman Hubungi Kami)</label>
+<input name="google_form_url" type="url" value="{{ old('google_form_url', $settings['google_form_url'] ?? '') }}" class="w-full px-3 py-2 bg-surface-container-lowest border border-border-subtle rounded font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="https://forms.gle/...">
+</div>
 @include('admin.partials.media-field', [
     'field' => 'sp4n_hero_image',
     'label' => 'Gambar Hero (Halaman SP4N)',

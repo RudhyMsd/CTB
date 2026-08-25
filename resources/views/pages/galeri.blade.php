@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Galeri Foto - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -27,7 +28,7 @@
 </div>
 
 <!-- Gallery Grid -->
-<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter mt-stack-lg">
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter mt-stack-lg reveal">
 @forelse ($items as $item)
 <figure class="group relative rounded-2xl overflow-hidden bg-surface-container-lowest border border-outline-variant/60 aspect-square">
 @if ($img = media_url($item->image))

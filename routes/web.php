@@ -47,7 +47,9 @@ Route::get('/agenda', [PageController::class, 'agenda'])->name('agenda');
 Route::get('/galeri', [PageController::class, 'galeri'])->name('galeri');
 
 Route::get('/hubungi-kami', [PageController::class, 'contact'])->name('contact');
-Route::post('/hubungi-kami', [PageController::class, 'contactStore'])->name('contact.store');
+
+Route::post('/api/webhook/google-form', [\App\Http\Controllers\GoogleFormWebhookController::class, 'store'])
+    ->name('webhook.google-form');
 Route::get('/cek-status-pengaduan', [PageController::class, 'pengaduanStatus'])->name('pengaduan.status');
 Route::post('/cek-status-pengaduan', [PageController::class, 'pengaduanStatusCheck'])->name('pengaduan.status.check');
 Route::get('/bukti-pengaduan', [PageController::class, 'buktiPengaduan'])->name('bukti.pengaduan');

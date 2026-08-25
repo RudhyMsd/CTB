@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Repositori Dokumen PPID - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -14,7 +15,7 @@
 
 <div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16">
 <!-- Search and Filter Controls -->
-<form method="GET" action="{{ route('ppid.documents') }}" class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 mb-stack-md shadow-sm transition-shadow hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)]">
+<form method="GET" action="{{ route('ppid.documents') }}" class="reveal bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 mb-stack-md shadow-sm transition-shadow hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)]">
 <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
 <!-- Search Bar -->
 <div class="md:col-span-5 relative">
@@ -57,7 +58,7 @@
 </div>
 </form>
 <!-- Data Table Section -->
-<div class="bg-surface-container-lowest border-t-[3px] border-t-secondary border-x border-b border-outline-variant/60 rounded-b-xl rounded-t-md overflow-hidden shadow-sm transition-shadow hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)]">
+<div class="reveal bg-surface-container-lowest border-t-[3px] border-t-secondary border-x border-b border-outline-variant/60 rounded-b-xl rounded-t-md overflow-hidden shadow-sm transition-shadow hover:shadow-[0_4px_12px_rgba(0,32,69,0.04)]">
 <div class="overflow-x-auto">
 <table class="w-full text-left border-collapse min-w-[800px]">
 <thead>

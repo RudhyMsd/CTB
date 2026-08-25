@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Layanan Publik - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -15,7 +16,7 @@
 <div class="max-w-container-max mx-auto px-margin-desktop pt-10 lg:pt-16 pb-stack-lg">
 
 <!-- Helpful Info Card -->
-<div class="mb-stack-lg md:flex-row md:items-center md:justify-between md:gap-8 bg-primary pattern-hero text-on-primary rounded-[16px] shadow-float overflow-hidden relative flex flex-col p-5 md:p-6">
+<div class="reveal mb-stack-lg md:flex-row md:items-center md:justify-between md:gap-8 bg-primary pattern-hero text-on-primary rounded-[16px] shadow-float overflow-hidden relative flex flex-col p-5 md:p-6">
 <div class="ctb-blob-b absolute -top-16 -right-8 w-48 h-48 bg-secondary/25 rounded-full blur-3xl" aria-hidden="true"></div>
 <div class="ctb-blob-a absolute -bottom-16 -left-8 w-48 h-48 bg-primary-tint/40 rounded-full blur-3xl" aria-hidden="true"></div>
 <div class="relative z-10 md:max-w-md">
@@ -51,7 +52,7 @@
 <!-- Service List (stacked) -->
 <div class="grid grid-cols-1 gap-gutter">
 @forelse ($layanan as $index => $layananItem)
-<div class="bg-surface-container-lowest rounded-[16px] border border-outline-variant/60 card-hover overflow-hidden relative group">
+<div class="reveal bg-surface-container-lowest rounded-[16px] border border-outline-variant/60 card-hover overflow-hidden relative group">
 <div class="absolute top-0 left-0 w-full h-1 {{ $index % 2 === 0 ? 'bg-secondary' : 'bg-primary' }}"></div>
 <div class="p-5 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 lg:items-center">
 <div class="lg:col-span-5">

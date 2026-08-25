@@ -45,6 +45,7 @@ class PengaturanController extends Controller
         'sp4n_intro_title',
         'sp4n_intro_text',
         'sp4n_lapor_url',
+        'google_form_url',
     ];
 
     public function index()
@@ -91,6 +92,7 @@ class PengaturanController extends Controller
             'sp4n_intro_title' => ['nullable', 'string', 'max:255'],
             'sp4n_intro_text' => ['nullable', 'string'],
             'sp4n_lapor_url' => ['nullable', 'url', 'max:2048'],
+            'google_form_url' => ['nullable', 'url', 'max:2048'],
         ]);
 
         $settings = Setting::allAsArray();

@@ -52,6 +52,7 @@ class AppServiceProvider extends ServiceProvider
             'layouts.public',
             'components.public.navbar',
             'components.public.footer',
+            'components.public.splash-screen',
             'pages.*',
         ], function ($view) {
             $view->with('siteSettings', Setting::allAsArray());

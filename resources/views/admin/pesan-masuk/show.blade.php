@@ -46,6 +46,11 @@ $statusBadge = [
 <div class="p-stack-lg space-y-stack-md">
 <div class="flex flex-wrap items-center gap-2">
 <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium bg-surface-container-high text-on-surface">{{ $item->is_read ? 'Dibaca' : 'Baru' }}</span>
+@if (($item->source ?? 'web') === 'google_form')
+<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium bg-secondary-container text-on-secondary-container">Google Form</span>
+@else
+<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium bg-surface-container-high text-on-surface">Form Web</span>
+@endif
 <span class="text-on-surface-variant text-body-sm">{{ $item->created_at?->translatedFormat('l, d F Y H:i') }}</span>
 </div>
 <h2 class="font-headline-sm text-headline-sm text-on-surface">{{ $item->subject ?? '(tanpa subjek)' }}</h2>
@@ -66,7 +71,13 @@ $statusBadge = [
 @endif
 <div class="prose prose-neutral max-w-none">{!! nl2br(e($item->message)) !!}</div>
 
-<div class="flex items-center gap-2 pt-stack-sm">
+<div class="flex flex-wrap items-center gap-2 pt-stack-sm">
+@if ($item->phone)
+<a href="https://wa.me/{{ $item->waNumber() }}?text={{ rawurlencode('Halo '.$item->name.', kami dari Pemerintah Kecamatan Tarakan Barat. Kami ingin menindaklanjuti pengaduan Anda'.(($item->kode_tiket) ? ' ('.$item->kode_tiket.')' : '').'.') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-status-success text-white font-label-bold text-label-bold rounded-lg hover:brightness-95 transition-all shadow-sm w-fit">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+Balas via WhatsApp
+</a>
+@endif
 @if ($item->email)
 <a href="mailto:{{ $item->email }}" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary font-label-bold text-label-bold rounded-lg hover:bg-primary-container transition-colors shadow-sm w-fit">
 <span class="material-symbols-outlined text-[18px]">mail</span>

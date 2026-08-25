@@ -1,4 +1,5 @@
 @extends('layouts.public')
+@section('html-class', 'splash-done')
 
 @section('title', 'Layanan Pengaduan Masyarakat - '.($siteSettings['site_name'] ?? 'Kecamatan Tarakan Barat'))
 
@@ -14,95 +15,69 @@
 
 <div class="max-w-container-max mx-auto px-margin-desktop pt-16 lg:pt-24">
 
-@if ($kode = session('kode'))
-<div class="mb-stack-lg rounded-2xl border border-status-success/30 bg-status-success/5 overflow-hidden">
-<div class="flex items-start gap-4 p-6 md:p-8">
-<div class="w-12 h-12 shrink-0 rounded-full bg-status-success/15 flex items-center justify-center">
-<span class="material-symbols-outlined text-status-success text-[26px]">check_circle</span>
-</div>
-<div class="flex-1">
-<h2 class="font-headline-sm text-headline-sm text-on-surface mb-1">Pengaduan Berhasil Dikirim</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mb-4">Terima kasih atas laporan Anda. Simpan <strong>kode pengaduan</strong> berikut untuk memantau status dan tanggapan petugas:</p>
-<div class="inline-flex items-center gap-3 bg-surface-container-lowest border border-border-subtle rounded-xl px-5 py-3 mb-4">
-<span class="material-symbols-outlined text-on-surface-variant text-[20px]">confirmation_number</span>
-<span class="font-headline-md text-headline-md text-primary font-bold tracking-wide">{{ $kode }}</span>
-<button type="button" onclick="navigator.clipboard?.writeText('{{ $kode }}'); this.innerText='Tersalin!';" class="inline-flex items-center gap-1 text-secondary font-label-bold text-label-bold hover:underline">
-<span class="material-symbols-outlined text-[16px]">content_copy</span> Salin
-</button>
-</div>
-<div>
-<a class="inline-flex items-center gap-2 bg-primary text-on-primary font-label-bold text-label-bold px-5 py-3 rounded-lg hover:bg-primary-container transition-colors" href="{{ route('pengaduan.status') }}?kode_tiket={{ $kode }}">
-<span class="material-symbols-outlined text-[18px]">manage_search</span>
-                            Cek Status Pengaduan
-                        </a>
-</div>
-</div>
-</div>
-</div>
-@elseif (session('success'))
-<div class="mb-stack-lg p-stack-md rounded-lg bg-status-success/10 text-status-success border border-status-success/20">{{ session('success') }}</div>
-@endif
-
-@if ($errors->any())
-<div class="mb-stack-lg p-stack-md rounded-lg bg-status-error/10 text-status-error border border-status-error/20">
-<ul class="list-disc pl-4 space-y-1">
-@foreach ($errors->all() as $error)
-<li>{{ $error }}</li>
-@endforeach
-</ul>
-</div>
-@endif
-
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-stack-lg items-start">
-<!-- Contact Form -->
-<h2 class="lg:col-span-12 font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
+<div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-stack-lg items-start">
+<!-- Pengaduan CTA -->
+<div class="lg:col-span-7">
+<h2 class="font-headline-md text-headline-md text-primary mb-4 flex items-center gap-2">
 <span class="material-symbols-outlined text-secondary">edit_note</span>
 Formulir Pengaduan Masyarakat
 </h2>
-<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-8">
-<form method="POST" action="{{ route('contact.store') }}" enctype="multipart/form-data" class="space-y-stack-lg">
-@csrf
-<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-8 relative overflow-hidden">
+<div aria-hidden="true" class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-6 -mt-6"></div>
+
+<div class="relative z-10">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[28px]">campaign</span>
+</div>
+
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">Sampaikan Pengaduan Anda</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed max-w-xl mb-8">
+Kini pengaduan masyarakat dilayani melalui formulir Google Form berikut. Laporan Anda akan langsung masuk ke sistem dan ditindaklanjuti oleh petugas kami.
+</p>
+
+<div class="space-y-4 mb-10">
+<div class="flex items-start gap-4">
+<span class="w-8 h-8 shrink-0 rounded-full bg-primary-container flex items-center justify-center font-display-lg text-label-bold text-on-primary">1</span>
 <div>
-<label class="block font-label-bold text-label-bold text-on-surface mb-2">Nama Lengkap <span class="text-status-error">*</span></label>
-<input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama lengkap Anda" class="w-full px-3 py-2.5 bg-surface-container-lowest border border-border-subtle rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+<p class="font-label-bold text-label-bold text-on-surface">Isi formulir pengaduan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lengkapi data diri dan uraian aduan pada Google Form.</p>
 </div>
+</div>
+<div class="flex items-start gap-4">
+<span class="w-8 h-8 shrink-0 rounded-full bg-primary-container flex items-center justify-center font-display-lg text-label-bold text-on-primary">2</span>
 <div>
-<label class="block font-label-bold text-label-bold text-on-surface mb-2">Nomor Telepon <span class="text-status-error">*</span></label>
-<input type="tel" name="phone" value="{{ old('phone') }}" required placeholder="mis: 0812-3456-7890" class="w-full px-3 py-2.5 bg-surface-container-lowest border border-border-subtle rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+<p class="font-label-bold text-label-bold text-on-surface">Laporan masuk ke petugas kami</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pengaduan Anda langsung tercatat di sistem Kecamatan.</p>
 </div>
+</div>
+<div class="flex items-start gap-4">
+<span class="w-8 h-8 shrink-0 rounded-full bg-primary-container flex items-center justify-center font-display-lg text-label-bold text-on-primary">3</span>
 <div>
-<label class="block font-label-bold text-label-bold text-on-surface mb-2">Email <span class="text-on-surface-variant">(opsional)</span></label>
-<input type="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" class="w-full px-3 py-2.5 bg-surface-container-lowest border border-border-subtle rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
-</div>
-<div>
-<label class="block font-label-bold text-label-bold text-on-surface mb-2">Kategori Pengaduan <span class="text-status-error">*</span></label>
-<select name="category" required class="w-full px-3 py-2.5 bg-surface-container-lowest border border-border-subtle rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
-<option value="" disabled {{ old('category') ? '' : 'selected' }}>-- Pilih Kategori --</option>
-@foreach (['Administrasi', 'Infrastruktur', 'Kebersihan', 'Keamanan'] as $cat)
-<option value="{{ $cat }}" {{ old('category') === $cat ? 'selected' : '' }}>{{ $cat }}</option>
-@endforeach
-</select>
+<p class="font-label-bold text-label-bold text-on-surface">Pantau balasan petugas</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cek status menggunakan nomor HP Anda pada menu <a class="text-secondary hover:underline" href="{{ route('pengaduan.status') }}">Cek Status Pengaduan</a>.</p>
 </div>
 </div>
-<div>
-<label class="block font-label-bold text-label-bold text-on-surface mb-2">Subjek Pengaduan <span class="text-status-error">*</span></label>
-<input type="text" name="subject" value="{{ old('subject') }}" required placeholder="mis: Perbaikan jalan rusak di RT 2" class="w-full px-3 py-2.5 bg-surface-container-lowest border border-border-subtle rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
 </div>
-<div>
-<label class="block font-label-bold text-label-bold text-on-surface mb-2">Isi Pengaduan <span class="text-status-error">*</span></label>
-<textarea name="message" rows="6" required class="w-full px-3 py-2.5 bg-surface-container-lowest border border-border-subtle rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">{{ old('message') }}</textarea>
+
+@if ($googleFormUrl = $siteSettings['google_form_url'] ?? null)
+<a href="{{ $googleFormUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-full bg-secondary px-8 py-4 font-label-bold text-label-bold text-white shadow-tint transition-all hover:bg-secondary-hover hover:-translate-y-0.5 hover:shadow-float active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+Isi Formulir Pengaduan
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+@else
+<div class="rounded-xl border border-dashed border-outline-variant bg-surface-container-low/60 p-5 flex items-start gap-3">
+<span class="material-symbols-outlined text-status-warning text-[22px]">error</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Formulir pengaduan sedang tidak tersedia. Silakan hubungi kami melalui kontak di samping.</p>
 </div>
-<div>
-<label class="block font-label-bold text-label-bold text-on-surface mb-2">Foto Bukti <span class="text-on-surface-variant">(opsional)</span></label>
-<input type="file" name="photo" accept="image/*" class="w-full px-3 py-2.5 bg-surface-container-lowest border border-border-subtle rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent file:mr-3 file:rounded-md file:border-0 file:bg-primary/10 file:px-3 file:py-1.5 file:font-label-bold file:text-primary">
-<p class="mt-1 font-body-sm text-body-sm text-on-surface-variant">Format: JPG, PNG, WebP, atau GIF. Maksimal 30 MB.</p>
+@endif
+
+<div class="mt-6 pt-6 border-t border-outline-variant/60 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Balasan petugas dapat dipantau melalui halaman <strong>Cek Status Pengaduan</strong> dengan memasukkan nomor HP yang digunakan saat melapor.</p>
 </div>
-<button type="submit" class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-on-primary font-label-bold text-label-bold rounded-lg hover:bg-primary-container transition-colors shadow-sm">
-<span class="material-symbols-outlined text-[18px]">send</span>
-                    Kirim Pengaduan
-</button>
-</form>
+</div>
+</div>
 </div>
 
 <!-- Contact Info -->
@@ -175,10 +150,15 @@ Formulir Pengaduan Masyarakat
         <p class="font-body-md text-body-md text-on-surface-variant">Belum ada bukti tindak lanjut yang dipublikasikan.</p>
     </div>
     @else
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-        @foreach ($bukti as $item)
-            <x-public.bukti-card :item="$item" />
-        @endforeach
+    <div class="overflow-hidden reveal">
+        <div class="marquee-track">
+            @foreach ($bukti as $item)
+                <div class="flex-shrink-0 w-[min(85vw,340px)] h-[420px]"><x-public.bukti-card :item="$item" /></div>
+            @endforeach
+            @foreach ($bukti as $item)
+                <div class="flex-shrink-0 w-[min(85vw,340px)] h-[420px]"><x-public.bukti-card :item="$item" /></div>
+            @endforeach
+        </div>
     </div>
     @endif
 </section>
