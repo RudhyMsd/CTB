@@ -1,4 +1,4 @@
-<aside class="w-[260px] h-screen fixed left-0 top-0 bg-sidebar-navy text-on-primary flex flex-col py-stack-lg z-20">
+<aside class="w-[260px] h-screen fixed left-0 top-0 bg-sidebar-navy login-motif text-on-primary flex flex-col py-stack-lg z-20">
 
     {{-- Brand Dashboard Header --}}
     @if (auth()->user()->role === 'user')

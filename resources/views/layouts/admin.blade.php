@@ -221,6 +221,15 @@
       }
     
     </script>
+    <style>
+        .login-motif {
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(ellipse at 20% 0%, rgba(14, 124, 134, 0.28), transparent 55%),
+                radial-gradient(ellipse at 90% 110%, rgba(173, 199, 247, 0.16), transparent 50%);
+            background-size: 26px 26px, 100% 100%, 100% 100%;
+        }
+    </style>
 </head>
 <body class="bg-background text-on-background antialiased">
     @php
